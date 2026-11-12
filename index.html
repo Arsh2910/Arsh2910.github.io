@@ -1,1401 +1,573 @@
 <!doctype html>
-<html lang="en" style="">
+<html lang="en">
   <head>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-      rel="stylesheet"
-    />
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Arsh — Backend-Focused Full-Stack Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100e0e" />
+    <title>Arsh — Backend developer</title>
     <meta
-      content="Portfolio of Mohd Arsh, a backend-focused full-stack developer building with Node.js, Express, MongoDB and React."
       name="description"
+      content="Arsh is a backend-focused developer building APIs, data models, and useful products."
     />
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #0b0e14;
-        --surface: #12161f;
-        --surface-2: #171c27;
-        --border: #232a38;
-        --text: #e6e9ef;
-        --text-muted: #8b93a7;
-        --text-dim: #565f72;
-        --accent: #f2a93b;
-        --accent-dim: #7a5a24;
-        --ok: #5fd9a4;
-        --warn: #f2a93b;
-        --danger: #e2685a;
-        --radius: 10px;
-        --mono: "JetBrains Mono", ui-monospace, monospace;
-        --display: "Space Grotesk", sans-serif;
-        --body: "Inter", sans-serif;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--body);
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      ::selection {
-        background: var(--accent);
-        color: #0b0e14;
-      }
-
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-
-      .wrap {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      /* subtle grid texture background */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(var(--border) 1px, transparent 1px),
-          linear-gradient(90deg, var(--border) 1px, transparent 1px);
-        background-size: 64px 64px;
-        opacity: 0.15;
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      /* ---------- NAV ---------- */
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        backdrop-filter: blur(10px);
-        background: rgba(11, 14, 20, 0.75);
-        border-bottom: 1px solid var(--border);
-      }
-      nav.wrap {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 64px;
-      }
-      .logo {
-        font-family: var(--mono);
-        font-size: 0.95rem;
-        color: var(--accent);
-        letter-spacing: 0.02em;
-      }
-      .logo span {
-        color: var(--text-dim);
-      }
-      .navlinks {
-        display: flex;
-        gap: 28px;
-        font-family: var(--mono);
-        font-size: 0.82rem;
-        color: var(--text-muted);
-      }
-      .navlinks a:hover {
-        color: var(--text);
-      }
-      @media (max-width: 640px) {
-        .navlinks {
-          gap: 16px;
-          font-size: 0.72rem;
-        }
-      }
-
-      section {
-        position: relative;
-        z-index: 1;
-        padding: 96px 0;
-        border-bottom: 1px solid var(--border);
-        overflow: hidden;
-      }
-      section:last-of-type {
-        border-bottom: none;
-      }
-
-      .glow-bg {
-        position: absolute;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(
-          circle,
-          rgba(242, 169, 59, 0.05) 0%,
-          rgba(11, 14, 20, 0) 70%
-        );
-        border-radius: 50%;
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      .glow-bg.left {
-        top: -200px;
-        left: -300px;
-      }
-      .glow-bg.right {
-        top: 200px;
-        right: -300px;
-      }
-
-      .eyebrow {
-        font-family: var(--mono);
-        font-size: 0.78rem;
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 18px;
-      }
-      .eyebrow::before {
-        content: "//";
-        color: var(--text-dim);
-      }
-
-      h1,
-      h2,
-      h3 {
-        font-family: var(--display);
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-
-      /* ---------- HERO / TERMINAL ---------- */
-      .hero {
-        padding-top: 72px;
-      }
-      .terminal {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        overflow: hidden;
-        box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
-      }
-      .term-bar {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 12px 16px;
-        border-bottom: 1px solid var(--border);
-        background: var(--surface-2);
-      }
-      .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--border);
-      }
-      .dot:nth-child(1) {
-        background: #e2685a;
-      }
-      .dot:nth-child(2) {
-        background: #f2a93b;
-      }
-      .dot:nth-child(3) {
-        background: #5fd9a4;
-      }
-      .term-title {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        color: var(--text-dim);
-        margin-left: 8px;
-      }
-      .term-body {
-        padding: 32px 28px 36px;
-        font-family: var(--mono);
-      }
-      .term-line {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        margin-bottom: 6px;
-      }
-      .term-line .prompt {
-        color: var(--ok);
-      }
-      .term-out {
-        margin-top: 18px;
-      }
-      #typed {
-        font-family: var(--display);
-        font-weight: 700;
-        font-size: clamp(2rem, 6vw, 3.4rem);
-        line-height: 1.15;
-        color: var(--text);
-      }
-      #typed .cursor {
-        display: inline-block;
-        width: 3px;
-        height: 0.9em;
-        background: var(--accent);
-        margin-left: 4px;
-        vertical-align: -0.1em;
-        animation: blink 1s steps(1) infinite;
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      .hero-sub {
-        margin-top: 18px;
-        color: var(--text-muted);
-        font-size: 1.02rem;
-        max-width: 60ch;
-      }
-      .hero-sub strong {
-        color: var(--text);
-        font-weight: 500;
-      }
-
-      .hero-cta {
-        margin-top: 32px;
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .btn {
-        font-family: var(--mono);
-        font-size: 0.82rem;
-        padding: 12px 20px;
-        border-radius: 6px;
-        border: 1px solid var(--border);
-        transition: all 0.15s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #0b0e14;
-        border-color: var(--accent);
-        font-weight: 600;
-      }
-      .btn-primary:hover {
-        background: #ffbf5c;
-      }
-      .btn-ghost {
-        color: var(--text-muted);
-      }
-      .btn-ghost:hover {
-        color: var(--text);
-        border-color: var(--text-dim);
-      }
-
-      /* ---------- SECTION HEADS ---------- */
-      .sec-head {
-        margin-bottom: 44px;
-      }
-      .sec-head h2 {
-        font-size: clamp(1.5rem, 3vw, 2.2rem);
-      }
-      .sec-head p {
-        color: var(--text-muted);
-        margin-top: 12px;
-        max-width: 56ch;
-        font-size: 1.05rem;
-      }
-
-      /* ---------- ABOUT ---------- */
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr;
-        gap: 48px;
-        position: relative;
-      }
-      @media (max-width: 760px) {
-        .about-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-      .about-text p {
-        color: var(--text-muted);
-        margin-bottom: 20px;
-        font-size: 1.05rem;
-      }
-      .about-text strong {
-        color: var(--text);
-        font-weight: 500;
-      }
-      .fact-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 24px;
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
-      }
-      .fact-row {
-        display: flex;
-        justify-content: space-between;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 0.9rem;
-      }
-      .fact-row:last-child {
-        border-bottom: none;
-      }
-      .fact-key {
-        font-family: var(--mono);
-        color: var(--text-dim);
-      }
-      .fact-val {
-        color: var(--text);
-        text-align: right;
-      }
-
-      /* ---------- PROJECTS ---------- */
-      .project {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        margin-bottom: 24px;
-        overflow: hidden;
-        opacity: 0;
-        transform: translateY(16px);
-        transition:
-          opacity 0.5s ease,
-          transform 0.5s ease,
-          box-shadow 0.2s ease,
-          border-color 0.2s ease;
-      }
-      .project:hover {
-        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
-        border-color: rgba(242, 169, 59, 0.3);
-      }
-      .project.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .project-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 18px 26px;
-        border-bottom: 1px solid var(--border);
-        font-family: var(--mono);
-        font-size: 0.85rem;
-        color: var(--text-dim);
-        flex-wrap: wrap;
-        gap: 8px;
-        background: var(--surface-2);
-      }
-      .project-route {
-        color: var(--text-muted);
-      }
-      .project-route .method {
-        color: var(--ok);
-        font-weight: 600;
-        margin-right: 8px;
-      }
-      .status-tag {
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        border: 1px solid;
-      }
-      .status-live {
-        color: var(--ok);
-        border-color: var(--ok);
-        background: rgba(95, 217, 164, 0.08);
-      }
-      .status-solo {
-        color: var(--accent);
-        border-color: var(--accent);
-        background: rgba(242, 169, 59, 0.08);
-      }
-      .status-team {
-        color: #8fb8f0;
-        border-color: #8fb8f0;
-        background: rgba(143, 184, 240, 0.08);
-      }
-
-      .project-body {
-        padding: 28px 26px 32px;
-      }
-      .project-body h3 {
-        font-size: 1.4rem;
-        margin-bottom: 10px;
-        color: var(--text);
-      }
-      .project-body p {
-        color: var(--text-muted);
-        font-size: 1rem;
-        max-width: 68ch;
-        margin-bottom: 20px;
-      }
-
-      .tag-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 22px;
-      }
-      .tag {
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        background: var(--surface-2);
-        border: 1px solid var(--border);
-        padding: 6px 12px;
-        border-radius: 5px;
-      }
-
-      .project-links {
-        display: flex;
-        gap: 20px;
-        font-family: var(--mono);
-        font-size: 0.85rem;
-      }
-      .project-links a {
-        color: var(--accent);
-        font-weight: 500;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-      }
-      .project-links a:hover {
-        text-decoration: underline;
-      }
-      .project-links .disabled {
-        color: var(--text-dim);
-        cursor: default;
-      }
-
-      /* ---------- SKILLS ---------- */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 32px;
-      }
-      @media (max-width: 640px) {
-        .skills-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-      .skill-group {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 24px 28px;
-        transition:
-          transform 0.2s ease,
-          border-color 0.2s ease;
-      }
-      .skill-group:hover {
-        transform: translateY(-4px);
-        border-color: var(--accent);
-      }
-      .skill-group h3 {
-        font-family: var(--mono);
-        font-size: 0.9rem;
-        color: var(--accent);
-        font-weight: 500;
-        margin-bottom: 20px;
-        text-transform: lowercase;
-      }
-      .icon-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-        gap: 20px;
-      }
-      .icon-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        text-align: center;
-      }
-      .icon-img-wrap {
-        width: 48px;
-        height: 48px;
-        border-radius: 8px;
-        background: var(--surface-2);
-        border: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        padding: 8px;
-        transition: all 0.2s ease;
-      }
-      .icon-img-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-      .skill-group:hover .icon-img-wrap {
-        border-color: rgba(242, 169, 59, 0.4);
-        background: rgba(242, 169, 59, 0.05);
-      }
-      .icon-label {
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        color: var(--text-muted);
-      }
-      .skill-note {
-        font-size: 0.75rem;
-        color: var(--text-dim);
-        margin-top: 16px;
-        font-family: var(--mono);
-      }
-
-      /* Use object-position to extract icons from the spritesheet */
-      .icon-node {
-        object-position: 0% 0%;
-        transform: scale(3.2);
-      }
-      .icon-express {
-        object-position: 50% 0%;
-        transform: scale(3.2);
-      }
-      .icon-mongo {
-        object-position: 100% 0%;
-        transform: scale(3.2);
-      }
-      .icon-react {
-        object-position: 0% 50%;
-        transform: scale(3.2);
-      }
-      .icon-tailwind {
-        object-position: 50% 50%;
-        transform: scale(3.2);
-      }
-      .icon-js {
-        object-position: 100% 50%;
-        transform: scale(3.2);
-      }
-      .icon-cpp {
-        object-position: 0% 100%;
-        transform: scale(3.2);
-      }
-      .icon-python {
-        object-position: 50% 100%;
-        transform: scale(3.2);
-      }
-      .icon-git {
-        object-position: 100% 100%;
-        transform: scale(3.2);
-      }
-
-      .icon-sprite {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      /* ---------- CONTACT ---------- */
-      .contact-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 14px;
-      }
-      .contact-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 18px 20px;
-        transition:
-          border-color 0.15s ease,
-          transform 0.15s ease;
-      }
-      .contact-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-2px);
-      }
-      .contact-key {
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        color: var(--text-dim);
-      }
-      .contact-val {
-        margin-top: 6px;
-        font-size: 0.95rem;
-        color: var(--text);
-        word-break: break-word;
-      }
-
-      footer {
-        padding: 40px 0 60px;
-        text-align: center;
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        color: var(--text-dim);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          animation: none !important;
-          transition: none !important;
-        }
-        html {
-          scroll-behavior: auto;
-        }
-      }
-    </style>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("arsh-theme") || "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <nav class="wrap">
-        <div class="logo">arsh<span class="">.dev</span></div>
-        <div class="navlinks">
-          <a class="" href="#projects">projects</a>
-          <a class="" href="#skills">skills</a>
-          <a class="" href="#contact">contact</a>
+      <nav class="shell" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Arsh, home"
+          ><img
+            src="https://github.com/Arsh2910.png?size=160"
+            width="48"
+            height="48"
+            alt="Arsh’s GitHub avatar"
+        /></a>
+        <div class="nav-links">
+          <a href="#projects">Projects</a><a href="#about">About</a
+          ><a href="#contact">Contact</a
+          ><a href="Arsh_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
         </div>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to light theme"
+          title="Switch theme"
+        >
+          <span class="sun" aria-hidden="true">☼</span
+          ><span class="moon" aria-hidden="true">☾</span>
+        </button>
       </nav>
     </header>
-    <section class="hero wrap">
-      <div class="eyebrow">whoami</div>
-      <div class="terminal">
-        <div class="term-bar">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <span class="term-title">arsh@portfolio ~ %</span>
-        </div>
-        <div class="term-body">
-          <div class="term-line">
-            <span class="prompt">$</span> curl /api/whoami
-          </div>
-          <div class="term-out">
-            <div class="" id="typed">
-              Backend-Focused<br />Full-Stack Developer<span
-                class="cursor"
-              ></span>
-            </div>
-          </div>
-          <p class="hero-sub">
-            <strong>Mohd Arsh</strong> — B.Tech CSE student at IMSEC Engineering
-            College. Comfortable across the stack, most at home designing the
-            backend: auth, data models, and the APIs everything else talks to.
+    <aside class="index-nav" aria-label="Page index">
+      <span>ON THIS PAGE</span><a href="#top">Introduction</a
+      ><a href="#stack">Tech stack</a><a href="#journey">Education</a
+      ><a href="#projects">Projects</a><a href="#about">About me</a
+      ><a href="#contact">Contact</a>
+    </aside>
+    <main id="top" class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Backend developer · Ghaziabad, India</p>
+          <h1>
+            Hi, I’m <em>Arsh.</em
+            ><span class="role">A backend-focused developer.</span>
+          </h1>
+          <p class="intro">
+            I build web applications with
+            <a class="inline-tech" href="#stack"
+              ><img
+                src="https://skillicons.dev/icons?i=js"
+                width="16"
+                height="16"
+                alt=""
+              />JavaScript</a
+            >
+            <a class="inline-tech" href="#stack"
+              ><img
+                src="https://skillicons.dev/icons?i=react"
+                width="16"
+                height="16"
+                alt=""
+              />React</a
+            >
+            <a class="inline-tech" href="#stack"
+              ><img
+                src="https://skillicons.dev/icons?i=nodejs"
+                width="16"
+                height="16"
+                alt=""
+              />Node.js</a
+            >
+            <a class="inline-tech" href="#stack"
+              ><img
+                src="https://skillicons.dev/icons?i=express"
+                width="16"
+                height="16"
+                alt=""
+              />Express</a
+            >
+            <a class="inline-tech" href="#stack"
+              ><img
+                src="https://skillicons.dev/icons?i=mongodb"
+                width="16"
+                height="16"
+                alt=""
+              />MongoDB</a
+            >, with a focus on APIs, authentication, and clean, understandable
+            code.
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">view projects →</a>
-            <a class="btn btn-ghost" href="#contact">get in touch</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="wrap" id="about">
-      <div class="glow-bg left"></div>
-      <div class="sec-head">
-        <div class="eyebrow">about</div>
-        <h2
-          class=""
-          style="font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em"
-        >
-          Backend-first, full-stack when it counts
-        </h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="">
-            I spend most of my time in
-            <strong>Node.js, Express, and MongoDB</strong> — designing schemas,
-            wiring up auth, and getting APIs to hold up under real use. When a
-            project needs a front end, I build it myself in
-            <strong>React and Tailwind</strong> rather than hand it off, which
-            keeps me honest about what the backend actually needs to expose.
-          </p>
-          <p class="">
-            Outside of coursework, I build things end-to-end because I want to
-            see them live — that's meant shipping a couple of small products on
-            my own, not just class assignments. I'm currently leading a
-            five-person team through our final-year major project.
-          </p>
-        </div>
-        <div class="fact-card">
-          <div class="fact-row">
-            <span class="fact-key">college</span
-            ><span class="fact-val">IMSEC Engineering College</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">degree</span
-            ><span class="fact-val">B.Tech, CSE — 2024–2028</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">cgpa</span><span class="fact-val">8.00</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">location</span
-            ><span class="fact-val">Ghaziabad, UP, India</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">focus</span
-            ><span class="fact-val">Backend / Full-Stack</span>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="wrap" id="projects">
-      <div class="glow-bg right"></div>
-      <div class="sec-head">
-        <div class="eyebrow">projects</div>
-        <h2
-          class=""
-          style="font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em"
-        >
-          Things I've actually shipped
-        </h2>
-        <p class="">
-          Each one deployed and working, not just a repo. Status tags reflect
-          what's actually true — solo builds are marked solo, team builds are
-          marked team.
-        </p>
-      </div>
-      <div class="project visible">
-        <div class="project-head">
-          <span class="project-route"
-            ><span class="method">GET</span>/projects/pathify</span
-          >
-          <span class="status-tag status-live">LIVE</span>
-        </div>
-        <div class="project-body">
-          <h3 class="">Pathify (Trailhead)</h3>
-          <p class="">
-            A learning-roadmap generator. You give it a goal, a timeframe, your
-            skill level, and daily hours — it picks a structural template
-            (coding, language-learning, or general) and personalizes it
-            phase-by-phase with Gemini into concrete milestones, each with a
-            first step, a reason to start now, and a time estimate. Users track
-            progress and build a streak as they check off milestones.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Node.js / Express</span>
-            <span class="tag">MongoDB + Mongoose</span>
-            <span class="tag">JWT + bcrypt</span>
-            <span class="tag">Gemini API</span>
-            <span class="tag">React + Vite</span>
-            <span class="tag">Zustand</span>
-            <span class="tag">Tailwind CSS</span>
-          </div>
-          <div class="project-links">
+          <div class="actions">
             <a
-              class=""
-              href="https://trail-head-six.vercel.app"
-              rel="noopener"
+              class="button primary"
+              href="Arsh_Resume.pdf"
               target="_blank"
-              >Live app →</a
-            >
-            <a
-              class=""
-              href="https://github.com/Arsh2910/Pathify-testing.git"
               rel="noopener"
-              target="_blank"
-              >GitHub profile →</a
+              >Résumé / CV ↗</a
+            ><a class="button" href="mailto:arshj347@gmail.com"
+              >Get in touch ↗</a
             >
           </div>
-        </div>
-      </div>
-      <div class="project visible">
-        <div class="project-head">
-          <span class="project-route"
-            ><span class="method">GET</span>/projects/blognest</span
-          >
-          <span class="status-tag status-live">LIVE</span>
-        </div>
-        <div class="project-body">
-          <h3 class="">BlogNest</h3>
-          <p class="">
-            A blogging platform backend with nested comments, built solo. Went
-            through a security-focused audit afterward — found and fixed missing
-            cookie flags, a role injection risk, absent rate limiting, and
-            missing DB indexes.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Express</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">JWT</span>
-            <span class="tag">Zod</span>
-            <span class="tag">ImageKit</span>
-          </div>
-          <div class="project-links">
-            <a
-              class=""
-              href="https://github.com/Arsh2910/BlogNest"
+          <div class="socials">
+            <a href="https://github.com/Arsh2910" target="_blank" rel="noopener"
+              >GitHub ↗</a
+            ><a
+              href="https://www.linkedin.com/in/mohd-arsh-28ab06328"
+              target="_blank"
               rel="noopener"
+              >LinkedIn ↗</a
+            ><a
+              href="https://leetcode.com/u/arsh2910/"
               target="_blank"
-              >GitHub profile →</a
-            >
-          </div>
-        </div>
-      </div>
-      <div class="project visible">
-        <div class="project-head">
-          <span class="project-route"
-            ><span class="method">GET</span>/projects/streaming-backend</span
-          >
-          <span class="status-tag status-solo">SOLO</span>
-        </div>
-        <div class="project-body">
-          <h3 class="">Spotify-Style Streaming Backend</h3>
-          <p class="">
-            A backend for a music-streaming service: authentication, playlist
-            and album creation, and separate user and artist profiles. Built
-            solo as a backend-design exercise, not deployed as a public product.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">JWT Auth</span>
-          </div>
-          <div class="project-links">
-            <a
-              class=""
-              href="https://github.com/Arsh2910/Spotify-project-backend"
               rel="noopener"
-              target="_blank"
-              >GitHub profile →</a
+              >LeetCode ↗</a
+            ><button
+              class="command-trigger"
+              type="button"
+              aria-label="Open quick navigation"
             >
+              Ctrl K
+            </button>
           </div>
         </div>
-      </div>
-      <div class="project visible">
-        <div class="project-head">
-          <span class="project-route"
-            ><span class="method">POST</span>/projects/nutrilens</span
-          >
-          <span class="status-tag status-team">TEAM</span>
-        </div>
-        <div class="project-body">
-          <h3 class="">NutriLens — Backend</h3>
-          <p class="">
-            An API that checks ingredient lists against a user's diet and
-            allergies, returning a Safe / Warning / Danger verdict with a risk
-            score and suggested alternatives. Built with a team; I worked on the
-            backend — verdict logic, scan history with pagination, duplicate
-            detection, and ingredient-hash caching.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Node.js / Express</span>
-            <span class="tag">MongoDB Atlas</span>
-            <span class="tag">Gemini API</span>
-            <span class="tag">JWT Auth</span>
-            <span class="tag">Rate Limiting</span>
-          </div>
-          <div class="project-links">
-            <a
-              class=""
-              href="https://github.com/Arsh2910/food-scanner-backend"
-              rel="noopener"
-              target="_blank"
-              >GitHub profile →</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="wrap" id="skills">
-      <div class="sec-head">
-        <div class="eyebrow">skills</div>
-        <h2
-          class=""
-          style="font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em"
-        >
-          What I actually reach for
-        </h2>
-        <p class="">
-          Split by comfort level — solid means I'd build with it today without a
-          refresher; briefly used means I've touched it but wouldn't claim
-          depth.
-        </p>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3 class="">languages</h3>
-          <div
-            class="icon-list"
-            style="
-              grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-              gap: 24px;
-            "
-          >
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="JavaScript"
-                  src="https://lh3.googleusercontent.com/aida/AEtjO1UmbYAg1_6e9MQ2bDDj25ctV106Y-F0JKTVnTv9jG_ySsT-ihLuTvIamuL-jeA-yRnw42GOtKbSHD5jKmlPBuPRnzpd1J8g46fe4aZl_-7Se4XZthy3OZz5palIMdF2uivGPja6cWQhjKOcVqpYnrEahZpGTfGKD3b6SSz0sjTJlPmjZs77cVNu0WWy1p8YRhB5XwRlW4tXdarGc0fYJOxKE4yvoryW8Sm_O03qFxMQ_Z2Z1e0dgvOXPN4"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem"
-                >JavaScript</span
-              >
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="Python"
-                  src="https://lh3.googleusercontent.com/aida/AP1WRLtnLKeFazkvPfLVGXBAmwfAUW7UHQwE5F-FnL7ig58Dl5SJq-DvpBeQ4nZSjk-Vye9ykSOKaqoAOmzzu3xfNM1w009Z2aGLjrk-gE0NM3SO2Pxhtb6axjtSI0navhSZGKndNnjSpyTVtk4NRgBACoXhDuvwxWgh-XFq4o16-eFT7ggVLB9l9J37oXIiKPMGl8Bfjy6Q3ICdN3gL76bjWnf_c9MTWz3we0U7DVVcDaLDqXcBsvPRQbCbWAE"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">Python</span>
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="C++"
-                  src="https://lh3.googleusercontent.com/aida/AP1WRLvUyjODynZQIYCOOdiAMNO_agv1fuU17dB-YfC85nk52bUDyGHBr5HGBWSY7-qD3hWBIq2U5fQpWQGUwAdqhoRbsept38SEcmQw8VcH1M5i4G2D612umjWzQ813k4TytvM1yQQtdMnCBL7PpeoeGoV2zMMiHY_ozub-i7gPbKJj8P4v5i7sss57hpHnnpOrW1XXR4ODkQi0G5izeJRH35Wjldvb4UBSVRNJ8c92aoLefKrbUn3S2XHl2c1v"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">C++</span>
-            </div>
-          </div>
-          <div class="skill-note">Also briefly used: Java, C</div>
-        </div>
-        <div class="skill-group">
-          <h3 class="">backend</h3>
-          <div
-            class="icon-list"
-            style="
-              grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-              gap: 24px;
-            "
-          >
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="Node.js"
-                  src="https://lh3.googleusercontent.com/aida/AP1WRLtYmYk5FRozeRmMCOqeudDqTThXJcmhiVdj9lYQptkRA5S7u_pYurXVFmPXV9zcspQ8bYtJBrFUhbHN3GLW4pOoU4Z_BpaMXA-Ch3TxpEGOr6_Cy3iqQaQaMxDBl5nmJ33TqDviMno1DBKY-sKK-fWKdmBinlJnl63-JTufaB8_lzEdDDeIdY3IBXEm9jQ6WmxSyEbQMHUFAuLdcO9t40QYZosX13CNmzopHafpohJy3FMXAW_EzSBl2Hs"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">Node.js</span>
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="Express"
-                  src="https://lh3.googleusercontent.com/aida/AP1WRLvnvdEKMA4iq3nqZT776oCUpIWsSNzHrYFN2q26HoyA1WdM7ru1ODnygLDphK-5fHCsFQ5R-tFKyhXeP_Iwlr-cQoLobqKkBR1M3jiM0EnX5W2t6oXaJ18IFzcqTiU5BgwPXU49__nYnhzlUlEhdckMj_AqjMkgQSbgUlSO-3DBfMFaxX_yHke9c5HJwpQo1wBOVkeDA895HfJuMIQaVcGNIcjTj6Y0c4yNX1qcifZgC2ZWkdkbAuWRynGO"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">Express</span>
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="MongoDB"
-                  src="https://lh3.googleusercontent.com/aida/AP1WRLvDDo4dBVFU-vgv-ghRX8GhHG3pijp8ExIwxy0341YK7TFJP2nrDMipOOsIPaEAjUplLxE0MSAk4r62CF56qvttupJcbFQjhhCIPwiSJgSz58wqNYeuj2pvageQtvzC5hfI7-GI0gOjxHwyThZGRwqigw4BiVm-_EHQR_GgvBqEDjGmph673QXULguK0ycrjH9SoSD0jdBTd7p_ZLz2NmoGKLNktw_54oRiC__XsMo_M4F7rWTfjiJleDRx"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">MongoDB</span>
-            </div>
-          </div>
-          <div class="skill-note">Core focus: APIs, Auth (JWT), Schemas</div>
-        </div>
-        <div class="skill-group">
-          <h3 class="">frontend</h3>
-          <div
-            class="icon-list"
-            style="
-              grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-              gap: 24px;
-            "
-          >
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="React"
-                  src="https://lh3.googleusercontent.com/aida/AEtjO1UZaXe1m2a81zAVWnTAClKBkXPklhsGR3HEYT4K3bw3d61a--aMVNG2ofT4WVbwKIiy3C54gBrKHJ_GigjcLVcQeB5V0AyTgnfHdPYQ21k7sKWEvDfw9CuvVkySqXQsh1uAsveHRd18on6Ds8DKEIFDlS5ERvyKMAEAp8A-NyIR5oAjLk9-1Ef1qTg2rJmywNcBpKOB5mXfgU3DAdBqGtZcPtowG2-RWzXL-dftZxkbhZ9HzLrmC4rFfnVD"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">React</span>
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="Tailwind CSS"
-                  src="https://lh3.googleusercontent.com/aida/AP1WRLuNEd1igEJs69nVRwTHQCM6xLdtpLvcJ6OdSLYGfJYH5HcXqUUan_YSw91jqoa-OuIv08hfjbPyUH6bLYY8CoLvayYnnz8iDflURhRnpOToyMQGfetx00nReSUk8jnRHlqG9dGk_lHE3pqWbpZnrI8wc4TzgEhTo-4t7jyS5uEmDs1XAsV13yjKsseXZ8WTWTD_O_s6oxQPd2wPbVi8XYVgk1V_nupXhsUcjleSjI_2hsREUuKz2oLlais"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem"
-                >Tailwind CSS</span
-              >
-            </div>
-          </div>
-          <div class="skill-note">Built mostly to support backends</div>
-        </div>
-        <div class="skill-group">
-          <h3 class="">tools</h3>
-          <div
-            class="icon-list"
-            style="
-              grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-              gap: 24px;
-            "
-          >
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="width: 64px; height: 64px; padding: 0"
-              >
-                <img
-                  alt="Git"
-                  src="https://lh3.googleusercontent.com/aida/AEtjO1VM7Qkah28sOWEd_f03-fF_kjmLoJbIu2OLnhUcjEduZ645eohadpUAvltCtO6Np99KmeI0GChYhh9uSNus5ZzPsft14pKN1AbowfK9yewfpEcvzXgi6p4uvDN6Mhv9L9BG-elgJxFs-mh_QAoLqrl6tql6KI5UrDWY02X-ssMWypsZvIqAJsAwP85ehhPlxe8Ol4Ywh0Om_BXQseSHJZxDbEn2wY1GbH9yIFi8BRVASzjYZEJC3yLI95YP"
-                  style="width: 100%; height: 100%; object-fit: contain"
-                />
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem"
-                >Git / GitHub</span
-              >
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="
-                  width: 64px;
-                  height: 64px;
-                  padding: 12px;
-                  font-family: var(--mono);
-                  font-weight: bold;
-                  color: var(--text-muted);
-                "
-              >
-                PM
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">Postman</span>
-            </div>
-            <div class="icon-item">
-              <div
-                class="icon-img-wrap"
-                style="
-                  width: 64px;
-                  height: 64px;
-                  padding: 12px;
-                  font-family: var(--mono);
-                  font-weight: bold;
-                  color: var(--text-muted);
-                "
-              >
-                LX
-              </div>
-              <span class="icon-label" style="font-size: 0.8rem">Linux</span>
-            </div>
-          </div>
-          <div class="skill-note">Also: Figma, Obsidian (briefly used)</div>
-        </div>
-      </div>
-    </section>
-    <section class="wrap" id="contact">
-      <div class="sec-head">
-        <div class="eyebrow">contact</div>
-        <h2
-          class=""
-          style="font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em"
-        >
-          Reach me here
-        </h2>
-        <div class="hero-cta" style="margin-top: 24px">
-          <a
-            href="Arsh_Resume.pdf"
-            download="Arsh_Resume.pdf"
-            class="btn btn-primary"
-            ><span class="material-symbols-outlined" style="font-size: 1.2rem"
-              >download</span
-            >
-            Download Resume</a
-          >
-        </div>
-      </div>
-      <div
-        class="contact-grid"
-        style="
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 16px;
-        "
-      >
-        <a
-          class="contact-card"
-          href="mailto:arshj347@gmail.com"
-          style="
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 16px;
-            padding: 20px 16px;
-          "
-          ><div class="contact-key" style="width: 100%; text-align: left">
-            email
-          </div>
-          <div style="width: 80px; height: 80px">
+        <div class="hero-art">
+          <div class="banner">
             <img
-              alt="Email"
-              src="https://lh3.googleusercontent.com/aida/AP1WRLsTP9DSBzpyC4xBRLmOWLwh3ORdGuf712CaC1uWMP3CfHjgZMsNiBIrR6POoFSDDTjYH8CCOne9lZiLlWAP5nL4iwHIZg2RzPGkOyqFmE2YAEJGlH6ArhljPOSWBEb5b8VWXZuJ1M4-poFmUDCwXo7pUTPMUMjTKgxi_eI6zJLX1vp_M1Fb0xcBKP4Xg_5U7Tunyf1_H2_A1zItjw19R1YK8VAhUy2p5kxi75yNnLX735VQZWO9lfTZrxM9"
-              style="width: 100%; height: 100%; object-fit: contain"
+              src="assets/pixel-walk.gif"
+              width="192"
+              height="108"
+              alt="Animated pixel-art town"
             />
+            <div class="banner-shade"></div>
+            <a
+              class="art-credit"
+              href="https://kazerlelutin.itch.io/pixel-art-gifs"
+              target="_blank"
+              rel="noopener"
+              >Pixel art: kazerlelutin ↗</a
+            >
           </div>
-          <div
-            class="contact-val"
-            style="font-family: var(--mono); font-size: 0.9rem"
+          <button
+            class="avatar-button"
+            type="button"
+            aria-label="Say hello to Arsh"
           >
-            arshj347@gmail.com
-          </div></a
-        ><a
-          class="contact-card"
-          href="https://github.com/Arsh2910"
-          rel="noopener"
-          style="
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 16px;
-            padding: 20px 16px;
-          "
-          target="_blank"
-          ><div class="contact-key" style="width: 100%; text-align: left">
-            github
-          </div>
-          <div style="width: 80px; height: 80px">
             <img
-              alt="GitHub"
-              src="https://lh3.googleusercontent.com/aida/AP1WRLsy4hX5lCI-bHblmBMPbfBd0ciVAuqa_DGh9-9kVzDVEgVG5Kn3QOez5nxtAfwS8oJttOwe-601SkODR-dqFJ2uHuzkNQx3v8Gb1Mzxxhd_IRgowJmTzLxqUU6MbDoMMokvVKfiNbM2uRdEQhuRHFozJf7BHAMZ1NokWlIVVXDeqKyuVrT4uAzy3CUsymTIAufpxbkT_5yTXTWkV3waUO3nSZNgijczIbJAV9a_ub8Oin-EzVvWH_aNYvIq"
-              style="width: 100%; height: 100%; object-fit: contain"
-            />
-          </div>
-          <div
-            class="contact-val"
-            style="font-family: var(--mono); font-size: 0.9rem"
-          >
-            Arsh2910
-          </div></a
-        ><a
-          class="contact-card"
-          href="https://www.linkedin.com/in/mohd-arsh-28ab06328"
-          rel="noopener"
-          style="
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 16px;
-            padding: 20px 16px;
-          "
-          target="_blank"
-          ><div class="contact-key" style="width: 100%; text-align: left">
-            linkedin
-          </div>
-          <div style="width: 80px; height: 80px">
-            <img
-              alt="LinkedIn"
-              src="https://lh3.googleusercontent.com/aida/AEtjO1X-O6yH1TFUquktqpj6au_nzlJVe-u7QhejzTvfGZ7XGl6ODxzeyMQKTavGVyYZLNEXqdJR1b0kRid0Y7BS7rywqh4dYtNbW1e2PeGv0rAXslwoIG2Gdtf25w8fdaYgyGRBRqj4IMN5g7Lv4x1WwS7h2ZScV0ZnpV8ZUX3DON3DeOeGKjuWVsSbkHbswDCUA7fAPjLa-nWFnqOc2jCvgiNGFEFiJUUDUZbJ8M7n52uP8Kqfi9ZOuZquZqA"
-              style="width: 100%; height: 100%; object-fit: contain"
-            />
-          </div>
-          <div
-            class="contact-val"
-            style="font-family: var(--mono); font-size: 0.9rem"
-          >
-            mohd-arsh
-          </div></a
-        ><a
-          class="contact-card"
-          href="https://leetcode.com/u/arsh2910/"
-          rel="noopener"
-          style="
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 16px;
-            padding: 20px 16px;
-          "
-          target="_blank"
-          ><div class="contact-key" style="width: 100%; text-align: left">
-            leetcode
-          </div>
-          <div style="width: 80px; height: 80px">
-            <img
-              alt="LeetCode"
-              src="https://lh3.googleusercontent.com/aida/AEtjO1VqrZ-oQ7nZETFvZ6kSv636jvBkThqeZFMaB6wG9hbKP5DlqBT_2Zqmn6vqOfrEM7U3ik8lLomG5HPhQFsn1eg3pKl3qCmuUeaIkvYSM9w2DBNnvJY9jDitS4VqJ914-ME7Gj9g0RwbTspUOjnSLo-CEY8hX15gjYf0MbrLDy1Z0wHOVf2kCH-zkN0HZhTp5ZWhiBSY6opR0PTsOvgrhxhuk2piI9S5RqSL3-cYdWG0RPwbr8b99SU4rr9A"
-              style="width: 100%; height: 100%; object-fit: contain"
-            />
-          </div>
-          <div
-            class="contact-val"
-            style="font-family: var(--mono); font-size: 0.9rem"
-          >
-            arsh2910
-          </div></a
-        >
+              src="https://github.com/Arsh2910.png?size=160"
+              width="92"
+              height="92"
+              alt="Arsh"
+            /><span class="presence"></span></button
+          ><span class="avatar-note">psst, click me!</span>
+        </div>
+      </section>
+      <div class="current-focus">
+        <span>Current focus</span
+        ><strong>Building projects &amp; learning system design ↗</strong>
       </div>
-    </section>
-    <footer>built by arsh — status: 200 OK</footer>
-    <script>
-      // Terminal typing effect
-      (function () {
-        var el = document.getElementById("typed");
-        var text = "Backend-Focused\nFull-Stack Developer";
-        var cursor = el.querySelector(".cursor");
-        var i = 0;
-        var reduced = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-
-        function renderPlain() {
-          el.innerHTML =
-            text.replace(/\n/g, "<br>") + '<span class="cursor"></span>';
-        }
-
-        if (reduced) {
-          renderPlain();
-          return;
-        }
-
-        function type() {
-          if (i <= text.length) {
-            var chunk = text.slice(0, i).replace(/\n/g, "<br>");
-            el.innerHTML = chunk + '<span class="cursor"></span>';
-            i++;
-            setTimeout(type, 38);
-          }
-        }
-        type();
-      })();
-
-      // Scroll reveal for project cards
-      (function () {
-        var items = document.querySelectorAll(".project");
-        if (!("IntersectionObserver" in window)) {
-          items.forEach(function (el) {
-            el.classList.add("visible");
-          });
-          return;
-        }
-        var obs = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.15 },
-        );
-        items.forEach(function (el) {
-          obs.observe(el);
-        });
-      })();
-    </script>
-    <button
-      aria-label="Back to top"
-      class=""
-      id="back-to-top"
-      onmouseout="
-        this.style.background = 'var(--surface-2)';
-        this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.4)';
-      "
-      onmouseover="
-        this.style.background = 'var(--surface)';
-        this.style.boxShadow = '0 0 15px var(--accent-dim)';
-      "
-      style="
-        position: fixed;
-        bottom: 32px;
-        right: 32px;
-        width: 48px;
-        height: 48px;
-        border-radius: 8px;
-        background: var(--surface-2);
-        border: 1px solid var(--accent);
-        color: var(--accent);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        z-index: 100;
-        opacity: 0;
-        visibility: hidden;
-        transition: 0.3s;
-        box-shadow: rgba(0, 0, 0, 0.4) 0px 4px 20px;
-      "
-    >
-      <span
-        class=""
-        style="font-family: var(--mono); font-weight: bold; font-size: 1.2rem"
-        >&gt;_</span
-      >
-    </button>
-    <script>
-      (function () {
-        const btn = document.getElementById("back-to-top");
-        window.addEventListener("scroll", () => {
-          if (window.scrollY > 300) {
-            btn.style.opacity = "1";
-            btn.style.visibility = "visible";
-          } else {
-            btn.style.opacity = "0";
-            btn.style.visibility = "hidden";
-          }
-        });
-        btn.addEventListener("click", () => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      })();
-    </script>
+      <section id="stack" aria-labelledby="stack-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Expertise</p>
+            <h2 id="stack-title">Tech Stack &amp; Tools</h2>
+          </div>
+          <p class="section-note">
+            A practical stack for shipping complete, maintainable projects.
+          </p>
+        </div>
+        <div class="stack">
+          <div class="tool" tabindex="0" aria-label="JavaScript: Language">
+            <img
+              src="https://skillicons.dev/icons?i=js"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >JavaScript<small>Language</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Python: Language">
+            <img
+              src="https://skillicons.dev/icons?i=py"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Python<small>Language</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="C++: Language">
+            <img
+              src="https://skillicons.dev/icons?i=cpp"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >C++<small>Language</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="React: UI Library">
+            <img
+              src="https://skillicons.dev/icons?i=react"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >React<small>UI Library</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Node.js: Runtime">
+            <img
+              src="https://skillicons.dev/icons?i=nodejs"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Node.js<small>Runtime</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Express: Backend">
+            <img
+              src="https://skillicons.dev/icons?i=express"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Express<small>Backend</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="MongoDB: Database">
+            <img
+              src="https://skillicons.dev/icons?i=mongodb"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >MongoDB<small>Database</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Tailwind CSS: Styling">
+            <img
+              src="https://skillicons.dev/icons?i=tailwind"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Tailwind CSS<small>Styling</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="JWT: Authentication">
+            <span class="jwt-icon" aria-hidden="true">✳</span
+            ><span class="tooltip" role="tooltip"
+              >JWT<small>Authentication</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Git: Version Control">
+            <img
+              src="https://skillicons.dev/icons?i=git"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Git<small>Version Control</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Linux: Environment">
+            <img
+              src="https://skillicons.dev/icons?i=linux"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Linux<small>Environment</small></span
+            >
+          </div>
+          <div class="tool" tabindex="0" aria-label="Postman: API Testing">
+            <img
+              src="https://skillicons.dev/icons?i=postman"
+              width="26"
+              height="26"
+              alt=""
+              loading="lazy"
+            /><span class="tooltip" role="tooltip"
+              >Postman<small>API Testing</small></span
+            >
+          </div>
+        </div>
+      </section>
+      <section id="journey">
+        <div class="section-head">
+          <div>
+            <p class="kicker">My path</p>
+            <h2>Education &amp; learning</h2>
+          </div>
+        </div>
+        <div class="experience">
+          <details>
+            <summary>
+              <span class="experience-icon">⌘</span
+              ><span
+                ><strong>B.Tech in Computer Science</strong
+                ><small>IMSEC Engineering College</small></span
+              ><span class="dates">2024–2028</span
+              ><span class="chevron">⌄</span>
+            </summary>
+            <div class="detail-body">
+              Studying Computer Science in Ghaziabad, India. Current CGPA: 8.00.
+              Building practical projects alongside coursework, with a focus on
+              backend development.
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span class="experience-icon">⌨</span
+              ><span
+                ><strong>Independent projects</strong
+                ><small>Backend &amp; full-stack development</small></span
+              ><span class="chevron">⌄</span>
+            </summary>
+            <div class="detail-body">
+              Learning through Pathify, BlogNest, Streaming Backend, and
+              NutriLens — from data modeling and authentication to complete
+              application flows.
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Featured</p>
+            <h2 id="projects-title">Projects</h2>
+          </div>
+          <p class="section-note">
+            Backend-heavy projects made to learn by finishing and sharing.
+          </p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div
+              class="project-preview pathify"
+              aria-label="Pathify project illustration"
+            >
+              <div class="mini-window">
+                <span class="window-dots">● ● ●</span
+                ><b>Your next step,<br />a little clearer.</b>
+                <div class="roadmap">
+                  <i>Start</i><span></span><i>Learn</i><span></span><i>Build</i>
+                </div>
+                <small>PATHIFY / LEARNING ROADMAPS</small>
+              </div>
+            </div>
+            <div class="project-top">
+              <span>01 · FULL-STACK</span><span class="live">LIVE</span>
+            </div>
+            <h3>Pathify</h3>
+            <p>
+              A personalized learning-roadmap generator with milestones,
+              progress tracking, and streaks.
+            </p>
+            <div class="tech">Express · MongoDB · Gemini · React</div>
+            <div class="project-links">
+              <a
+                href="https://trail-head-six.vercel.app"
+                target="_blank"
+                rel="noopener"
+                >Live ↗</a
+              ><a
+                href="https://github.com/Arsh2910/Pathify-testing.git"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div
+              class="project-preview blog"
+              aria-label="BlogNest API illustration"
+            >
+              <div class="mini-window">
+                <span class="window-dots">● ● ●</span><b>Stories, connected.</b
+                ><code>GET /api/posts<br /><span>200 OK</span></code
+                ><small>BLOGNEST / BLOGGING API</small>
+              </div>
+            </div>
+            <div class="project-top">
+              <span>02 · BACKEND</span><span>SOLO</span>
+            </div>
+            <h3>BlogNest</h3>
+            <p>
+              A blogging API with nested comments, followed by a security audit
+              and hardening pass.
+            </p>
+            <div class="tech">Express · MongoDB · JWT · Zod</div>
+            <div class="project-links">
+              <a
+                href="https://github.com/Arsh2910/BlogNest"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div
+              class="project-preview music"
+              aria-label="Streaming Backend illustration"
+            >
+              <div class="mini-window">
+                <span class="window-dots">● ● ●</span><b>Behind every track.</b>
+                <div class="wave" aria-hidden="true">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅ ▃</div>
+                <small>AUTH · PLAYLISTS · ALBUMS</small>
+              </div>
+            </div>
+            <div class="project-top">
+              <span>03 · BACKEND</span><span>SOLO</span>
+            </div>
+            <h3>Streaming Backend</h3>
+            <p>
+              A Spotify-style backend with authentication, playlists, albums,
+              and artist profiles.
+            </p>
+            <div class="tech">Node.js · Express · MongoDB · JWT</div>
+            <div class="project-links">
+              <a
+                href="https://github.com/Arsh2910/Spotify-project-backend"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+          <article class="project">
+            <div
+              class="project-preview nutrition"
+              aria-label="NutriLens API illustration"
+            >
+              <div class="mini-window">
+                <span class="window-dots">● ● ●</span><b>Know what’s inside.</b>
+                <div class="ingredient">Ingredients → Analysis → Verdict</div>
+                <small>NUTRILENS / INGREDIENT API</small>
+              </div>
+            </div>
+            <div class="project-top">
+              <span>04 · BACKEND</span><span>TEAM</span>
+            </div>
+            <h3>NutriLens</h3>
+            <p>
+              An ingredient-checking API with diet and allergy verdicts, scan
+              history, and duplicate detection.
+            </p>
+            <div class="tech">
+              Express · MongoDB Atlas · Gemini · Rate limiting
+            </div>
+            <div class="project-links">
+              <a
+                href="https://github.com/Arsh2910/food-scanner-backend"
+                target="_blank"
+                rel="noopener"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <div class="about">
+          <img
+            class="about-avatar"
+            src="https://github.com/Arsh2910.png?size=320"
+            width="180"
+            height="180"
+            loading="lazy"
+            alt="Arsh’s GitHub avatar"
+          />
+          <div>
+            <p class="kicker">A little more</p>
+            <h2 id="about-title">About me</h2>
+            <p>
+              I’m studying Computer Science at
+              <strong>IMSEC Engineering College</strong>. Most days I’m thinking
+              about data, auth, APIs, and the small decisions that make a
+              codebase easier to trust.
+            </p>
+            <p>
+              I build outside coursework because finishing a project teaches me
+              more than leaving it as an idea.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <span>Degree</span><span>B.Tech CSE · 2024–2028</span>
+            </div>
+            <div class="fact"><span>CGPA</span><span>8.00</span></div>
+            <div class="fact">
+              <span>Based in</span><span>Ghaziabad, UP, India</span>
+            </div>
+            <div class="fact">
+              <span>Focus</span><span>Backend / Full-stack</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="contact">
+          <div>
+            <h2 id="contact-title">Have something in mind?</h2>
+            <p>
+              Open to internships, collaborations, feedback, and good
+              development conversations.
+            </p>
+          </div>
+          <a class="button primary" href="mailto:arshj347@gmail.com"
+            >arshj347@gmail.com ↗</a
+          >
+        </div>
+      </section>
+      <footer>
+        <span>© 2026 Mohd Arsh</span
+        ><span>Made by Arsh · <a href="#top">Back to top ↑</a></span>
+      </footer>
+    </main>
+    <dialog id="commands" aria-labelledby="command-title">
+      <div class="dialog-head">
+        <h2 id="command-title">Go somewhere</h2>
+        <button
+          class="dialog-close"
+          type="button"
+          aria-label="Close quick navigation"
+        >
+          ×
+        </button>
+      </div>
+      <a href="#projects">Projects <span>↗</span></a
+      ><a href="#stack">Tech stack <span>↗</span></a
+      ><a href="#about">About me <span>↗</span></a
+      ><a href="Arsh_Resume.pdf" target="_blank" rel="noopener"
+        >Résumé <span>↗</span></a
+      ><a href="mailto:arshj347@gmail.com">Send an email <span>↗</span></a
+      ><button class="command-theme" type="button">
+        Switch theme <span>☼</span></button
+      ><small>Esc to close · Tab to navigate</small>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
   </body>
 </html>
