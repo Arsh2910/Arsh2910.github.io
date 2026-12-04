@@ -1,573 +1,92 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#100e0e" />
-    <title>Arsh — Backend developer</title>
-    <meta
-      name="description"
-      content="Arsh is a backend-focused developer building APIs, data models, and useful products."
-    />
-    <script>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("arsh-theme") || "dark";
-      } catch {
-        document.documentElement.dataset.theme = "dark";
-      }
-    </script>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header>
-      <nav class="shell" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Arsh, home"
-          ><img
-            src="https://github.com/Arsh2910.png?size=160"
-            width="48"
-            height="48"
-            alt="Arsh’s GitHub avatar"
-        /></a>
-        <div class="nav-links">
-          <a href="#projects">Projects</a><a href="#about">About</a
-          ><a href="#contact">Contact</a
-          ><a href="Arsh_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-        </div>
-        <button
-          class="theme-toggle"
-          type="button"
-          aria-label="Switch to light theme"
-          title="Switch theme"
-        >
-          <span class="sun" aria-hidden="true">☼</span
-          ><span class="moon" aria-hidden="true">☾</span>
-        </button>
-      </nav>
-    </header>
-    <aside class="index-nav" aria-label="Page index">
-      <span>ON THIS PAGE</span><a href="#top">Introduction</a
-      ><a href="#stack">Tech stack</a><a href="#journey">Education</a
-      ><a href="#projects">Projects</a><a href="#about">About me</a
-      ><a href="#contact">Contact</a>
-    </aside>
-    <main id="top" class="shell">
-      <section class="hero">
-        <div>
-          <p class="eyebrow">Backend developer · Ghaziabad, India</p>
-          <h1>
-            Hi, I’m <em>Arsh.</em
-            ><span class="role">A backend-focused developer.</span>
-          </h1>
-          <p class="intro">
-            I build web applications with
-            <a class="inline-tech" href="#stack"
-              ><img
-                src="https://skillicons.dev/icons?i=js"
-                width="16"
-                height="16"
-                alt=""
-              />JavaScript</a
-            >
-            <a class="inline-tech" href="#stack"
-              ><img
-                src="https://skillicons.dev/icons?i=react"
-                width="16"
-                height="16"
-                alt=""
-              />React</a
-            >
-            <a class="inline-tech" href="#stack"
-              ><img
-                src="https://skillicons.dev/icons?i=nodejs"
-                width="16"
-                height="16"
-                alt=""
-              />Node.js</a
-            >
-            <a class="inline-tech" href="#stack"
-              ><img
-                src="https://skillicons.dev/icons?i=express"
-                width="16"
-                height="16"
-                alt=""
-              />Express</a
-            >
-            <a class="inline-tech" href="#stack"
-              ><img
-                src="https://skillicons.dev/icons?i=mongodb"
-                width="16"
-                height="16"
-                alt=""
-              />MongoDB</a
-            >, with a focus on APIs, authentication, and clean, understandable
-            code.
-          </p>
-          <div class="actions">
-            <a
-              class="button primary"
-              href="Arsh_Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              >Résumé / CV ↗</a
-            ><a class="button" href="mailto:arshj347@gmail.com"
-              >Get in touch ↗</a
-            >
-          </div>
-          <div class="socials">
-            <a href="https://github.com/Arsh2910" target="_blank" rel="noopener"
-              >GitHub ↗</a
-            ><a
-              href="https://www.linkedin.com/in/mohd-arsh-28ab06328"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn ↗</a
-            ><a
-              href="https://leetcode.com/u/arsh2910/"
-              target="_blank"
-              rel="noopener"
-              >LeetCode ↗</a
-            ><button
-              class="command-trigger"
-              type="button"
-              aria-label="Open quick navigation"
-            >
-              Ctrl K
-            </button>
-          </div>
-        </div>
-        <div class="hero-art">
-          <div class="banner">
-            <img
-              src="assets/pixel-walk.gif"
-              width="192"
-              height="108"
-              alt="Animated pixel-art town"
-            />
-            <div class="banner-shade"></div>
-            <a
-              class="art-credit"
-              href="https://kazerlelutin.itch.io/pixel-art-gifs"
-              target="_blank"
-              rel="noopener"
-              >Pixel art: kazerlelutin ↗</a
-            >
-          </div>
-          <button
-            class="avatar-button"
-            type="button"
-            aria-label="Say hello to Arsh"
-          >
-            <img
-              src="https://github.com/Arsh2910.png?size=160"
-              width="92"
-              height="92"
-              alt="Arsh"
-            /><span class="presence"></span></button
-          ><span class="avatar-note">psst, click me!</span>
-        </div>
-      </section>
-      <div class="current-focus">
-        <span>Current focus</span
-        ><strong>Building projects &amp; learning system design ↗</strong>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="description" content="Mohd Arsh — backend-focused developer. Explore SplitCircle, Daybook, and the systems behind them." />
+  <title>Mohd Arsh — Backend-focused developer</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("arsh-studio-theme")||"light"}catch{}</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="header">
+    <a class="wordmark" href="#top" aria-label="Mohd Arsh, home"><img class="wordmark-avatar" src="assets/github-avatar.jpg" width="40" height="40" alt="" decoding="async" /><span>Mohd Arsh</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#toolbox">Toolbox</a><a href="#about">About</a></nav>
+    <button class="theme-button" type="button" aria-label="Switch to dark theme"><span aria-hidden="true">◐</span><span class="theme-label">Lights off</span></button>
+  </header>
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Available for internships &amp; collaborations</p>
+        <h1 id="intro-title">Mohd Arsh.<br /><em>I build web products end to end.</em></h1>
+        <p class="intro-description">I’m a backend-focused developer in Ghaziabad. I design data models and APIs, handle retries and background jobs, and build the frontend people use.</p>
+        <div class="intro-links"><a class="solid-link" href="#work">Explore my work <span>↘</span></a><a class="text-link" href="Arsh_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div>
       </div>
-      <section id="stack" aria-labelledby="stack-title">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Expertise</p>
-            <h2 id="stack-title">Tech Stack &amp; Tools</h2>
-          </div>
-          <p class="section-note">
-            A practical stack for shipping complete, maintainable projects.
-          </p>
-        </div>
-        <div class="stack">
-          <div class="tool" tabindex="0" aria-label="JavaScript: Language">
-            <img
-              src="https://skillicons.dev/icons?i=js"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >JavaScript<small>Language</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Python: Language">
-            <img
-              src="https://skillicons.dev/icons?i=py"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Python<small>Language</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="C++: Language">
-            <img
-              src="https://skillicons.dev/icons?i=cpp"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >C++<small>Language</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="React: UI Library">
-            <img
-              src="https://skillicons.dev/icons?i=react"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >React<small>UI Library</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Node.js: Runtime">
-            <img
-              src="https://skillicons.dev/icons?i=nodejs"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Node.js<small>Runtime</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Express: Backend">
-            <img
-              src="https://skillicons.dev/icons?i=express"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Express<small>Backend</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="MongoDB: Database">
-            <img
-              src="https://skillicons.dev/icons?i=mongodb"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >MongoDB<small>Database</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Tailwind CSS: Styling">
-            <img
-              src="https://skillicons.dev/icons?i=tailwind"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Tailwind CSS<small>Styling</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="JWT: Authentication">
-            <span class="jwt-icon" aria-hidden="true">✳</span
-            ><span class="tooltip" role="tooltip"
-              >JWT<small>Authentication</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Git: Version Control">
-            <img
-              src="https://skillicons.dev/icons?i=git"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Git<small>Version Control</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Linux: Environment">
-            <img
-              src="https://skillicons.dev/icons?i=linux"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Linux<small>Environment</small></span
-            >
-          </div>
-          <div class="tool" tabindex="0" aria-label="Postman: API Testing">
-            <img
-              src="https://skillicons.dev/icons?i=postman"
-              width="26"
-              height="26"
-              alt=""
-              loading="lazy"
-            /><span class="tooltip" role="tooltip"
-              >Postman<small>API Testing</small></span
-            >
-          </div>
-        </div>
-      </section>
-      <section id="journey">
-        <div class="section-head">
-          <div>
-            <p class="kicker">My path</p>
-            <h2>Education &amp; learning</h2>
-          </div>
-        </div>
-        <div class="experience">
-          <details>
-            <summary>
-              <span class="experience-icon">⌘</span
-              ><span
-                ><strong>B.Tech in Computer Science</strong
-                ><small>IMSEC Engineering College</small></span
-              ><span class="dates">2024–2028</span
-              ><span class="chevron">⌄</span>
-            </summary>
-            <div class="detail-body">
-              Studying Computer Science in Ghaziabad, India. Current CGPA: 8.00.
-              Building practical projects alongside coursework, with a focus on
-              backend development.
-            </div>
-          </details>
-          <details>
-            <summary>
-              <span class="experience-icon">⌨</span
-              ><span
-                ><strong>Independent projects</strong
-                ><small>Backend &amp; full-stack development</small></span
-              ><span class="chevron">⌄</span>
-            </summary>
-            <div class="detail-body">
-              Learning through Pathify, BlogNest, Streaming Backend, and
-              NutriLens — from data modeling and authentication to complete
-              application flows.
-            </div>
-          </details>
-        </div>
-      </section>
-      <section id="projects" aria-labelledby="projects-title">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Featured</p>
-            <h2 id="projects-title">Projects</h2>
-          </div>
-          <p class="section-note">
-            Backend-heavy projects made to learn by finishing and sharing.
-          </p>
-        </div>
-        <div class="projects">
-          <article class="project">
-            <div
-              class="project-preview pathify"
-              aria-label="Pathify project illustration"
-            >
-              <div class="mini-window">
-                <span class="window-dots">● ● ●</span
-                ><b>Your next step,<br />a little clearer.</b>
-                <div class="roadmap">
-                  <i>Start</i><span></span><i>Learn</i><span></span><i>Build</i>
-                </div>
-                <small>PATHIFY / LEARNING ROADMAPS</small>
-              </div>
-            </div>
-            <div class="project-top">
-              <span>01 · FULL-STACK</span><span class="live">LIVE</span>
-            </div>
-            <h3>Pathify</h3>
-            <p>
-              A personalized learning-roadmap generator with milestones,
-              progress tracking, and streaks.
-            </p>
-            <div class="tech">Express · MongoDB · Gemini · React</div>
-            <div class="project-links">
-              <a
-                href="https://trail-head-six.vercel.app"
-                target="_blank"
-                rel="noopener"
-                >Live ↗</a
-              ><a
-                href="https://github.com/Arsh2910/Pathify-testing.git"
-                target="_blank"
-                rel="noopener"
-                >Code ↗</a
-              >
-            </div>
-          </article>
-          <article class="project">
-            <div
-              class="project-preview blog"
-              aria-label="BlogNest API illustration"
-            >
-              <div class="mini-window">
-                <span class="window-dots">● ● ●</span><b>Stories, connected.</b
-                ><code>GET /api/posts<br /><span>200 OK</span></code
-                ><small>BLOGNEST / BLOGGING API</small>
-              </div>
-            </div>
-            <div class="project-top">
-              <span>02 · BACKEND</span><span>SOLO</span>
-            </div>
-            <h3>BlogNest</h3>
-            <p>
-              A blogging API with nested comments, followed by a security audit
-              and hardening pass.
-            </p>
-            <div class="tech">Express · MongoDB · JWT · Zod</div>
-            <div class="project-links">
-              <a
-                href="https://github.com/Arsh2910/BlogNest"
-                target="_blank"
-                rel="noopener"
-                >Code ↗</a
-              >
-            </div>
-          </article>
-          <article class="project">
-            <div
-              class="project-preview music"
-              aria-label="Streaming Backend illustration"
-            >
-              <div class="mini-window">
-                <span class="window-dots">● ● ●</span><b>Behind every track.</b>
-                <div class="wave" aria-hidden="true">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅ ▃</div>
-                <small>AUTH · PLAYLISTS · ALBUMS</small>
-              </div>
-            </div>
-            <div class="project-top">
-              <span>03 · BACKEND</span><span>SOLO</span>
-            </div>
-            <h3>Streaming Backend</h3>
-            <p>
-              A Spotify-style backend with authentication, playlists, albums,
-              and artist profiles.
-            </p>
-            <div class="tech">Node.js · Express · MongoDB · JWT</div>
-            <div class="project-links">
-              <a
-                href="https://github.com/Arsh2910/Spotify-project-backend"
-                target="_blank"
-                rel="noopener"
-                >Code ↗</a
-              >
-            </div>
-          </article>
-          <article class="project">
-            <div
-              class="project-preview nutrition"
-              aria-label="NutriLens API illustration"
-            >
-              <div class="mini-window">
-                <span class="window-dots">● ● ●</span><b>Know what’s inside.</b>
-                <div class="ingredient">Ingredients → Analysis → Verdict</div>
-                <small>NUTRILENS / INGREDIENT API</small>
-              </div>
-            </div>
-            <div class="project-top">
-              <span>04 · BACKEND</span><span>TEAM</span>
-            </div>
-            <h3>NutriLens</h3>
-            <p>
-              An ingredient-checking API with diet and allergy verdicts, scan
-              history, and duplicate detection.
-            </p>
-            <div class="tech">
-              Express · MongoDB Atlas · Gemini · Rate limiting
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/Arsh2910/food-scanner-backend"
-                target="_blank"
-                rel="noopener"
-                >Code ↗</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="about" aria-labelledby="about-title">
-        <div class="about">
-          <img
-            class="about-avatar"
-            src="https://github.com/Arsh2910.png?size=320"
-            width="180"
-            height="180"
-            loading="lazy"
-            alt="Arsh’s GitHub avatar"
-          />
-          <div>
-            <p class="kicker">A little more</p>
-            <h2 id="about-title">About me</h2>
-            <p>
-              I’m studying Computer Science at
-              <strong>IMSEC Engineering College</strong>. Most days I’m thinking
-              about data, auth, APIs, and the small decisions that make a
-              codebase easier to trust.
-            </p>
-            <p>
-              I build outside coursework because finishing a project teaches me
-              more than leaving it as an idea.
-            </p>
-          </div>
-          <div class="facts">
-            <div class="fact">
-              <span>Degree</span><span>B.Tech CSE · 2024–2028</span>
-            </div>
-            <div class="fact"><span>CGPA</span><span>8.00</span></div>
-            <div class="fact">
-              <span>Based in</span><span>Ghaziabad, UP, India</span>
-            </div>
-            <div class="fact">
-              <span>Focus</span><span>Backend / Full-stack</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="contact" aria-labelledby="contact-title">
-        <div class="contact">
-          <div>
-            <h2 id="contact-title">Have something in mind?</h2>
-            <p>
-              Open to internships, collaborations, feedback, and good
-              development conversations.
-            </p>
-          </div>
-          <a class="button primary" href="mailto:arshj347@gmail.com"
-            >arshj347@gmail.com ↗</a
-          >
-        </div>
-      </section>
-      <footer>
-        <span>© 2026 Mohd Arsh</span
-        ><span>Made by Arsh · <a href="#top">Back to top ↑</a></span>
-      </footer>
-    </main>
-    <dialog id="commands" aria-labelledby="command-title">
-      <div class="dialog-head">
-        <h2 id="command-title">Go somewhere</h2>
-        <button
-          class="dialog-close"
-          type="button"
-          aria-label="Close quick navigation"
-        >
-          ×
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><span class="section-number">01 / WORK</span><h2 id="work-title">Selected projects.</h2></div><span class="small-note">Live apps and source code ↓</span></div>
+      <article class="featured project">
+        <div class="feature-heading"><div><span class="project-label">01 — SHARED EXPENSES</span><h3>SplitCircle<span class="project-dot"></span></h3></div><span class="project-status">Full-stack · Live</span></div>
+        <button class="screenshot splitcircle-image" data-image="assets/splitcircle-dashboard.png" data-title="SplitCircle — dashboard" aria-label="Enlarge SplitCircle dashboard">
+          <img src="assets/splitcircle-dashboard.png" width="1716" height="917" alt="SplitCircle dashboard showing group expenses and invitations with demo account details" loading="lazy" decoding="async" />
+          <span class="image-action">Take a closer look ↗</span>
         </button>
+        <div class="feature-details">
+          <div><p>SplitCircle is an end-to-end expense-sharing platform. I built its financial model, API, background worker, and React interface. It handles multi-payer expenses, equal/exact/percentage splits, settlements, revision history, and safe retries.</p><div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Express</span><span>BullMQ</span><span>React</span></div></div>
+          <div class="project-actions"><a class="solid-link" href="https://splitcircle12.vercel.app" target="_blank" rel="noopener">Open app ↗</a><a class="text-link" href="https://github.com/Arsh2910/expense-sharing-platform" target="_blank" rel="noopener">Explore the code ↗</a></div>
+        </div>
+        <details class="build-note"><summary><span><span class="note-symbol">↳</span> How SplitCircle works <small>Financial model, history, background jobs</small></span><span class="expand-icon">+</span></summary><div class="build-content"><p><strong>Financial calculations.</strong> Integer minor units, equal/exact/percentage splits, and balance projections backed by PostgreSQL.</p><p><strong>Edits and retries.</strong> Expense revisions, settlement reversals, and idempotent writes preserve history and protect against duplicate requests.</p><p><strong>Queued email.</strong> A transactional outbox and BullMQ worker handle delivery using Redis/Valkey and Resend.</p></div></details>
+      </article>
+      <div class="project-pair">
+        <article class="project secondary">
+          <button class="screenshot daybook-image" data-image="assets/daybook-product.png" data-title="Daybook — homepage" aria-label="Enlarge Daybook homepage"><img src="assets/daybook-product.png" width="1864" height="991" loading="lazy" decoding="async" alt="Daybook’s warm editorial journal homepage" /><span class="image-action">View product ↗</span></button>
+          <div class="secondary-info"><span class="project-label">02 — CHALLENGE JOURNAL</span><div class="title-line"><h3>Daybook</h3><a href="https://daybook-one-swart.vercel.app" target="_blank" rel="noopener" aria-label="Open Daybook app">↗</a></div><p>Set a challenge duration, write daily entries, and track your mood and progress.</p><div class="tags"><span>React</span><span>Express</span><span>MongoDB</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Journal" target="_blank" rel="noopener">Source code ↗</a><a href="https://daybook-one-swart.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
+        </article>
+        <article class="project secondary">
+          <button class="screenshot pathify-image" data-image="assets/goalweave-dashboard.png" data-title="Pathify / GoalWeave — dashboard" aria-label="Enlarge Pathify dashboard"><img src="assets/goalweave-dashboard.png" width="1716" height="917" loading="lazy" decoding="async" alt="GoalWeave dashboard for Pathify learning roadmaps, with demo account details" /><span class="image-action">View product ↗</span></button>
+          <div class="secondary-info"><span class="project-label">03 — LEARNING ROADMAPS</span><div class="title-line"><h3>Pathify <small>GoalWeave</small></h3><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener" aria-label="Open Pathify app">↗</a></div><p>Generate a goal-based learning roadmap with Gemini, then track milestones, progress, and streaks.</p><div class="tags"><span>React</span><span>MongoDB</span><span>Gemini</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Pathify-testing" target="_blank" rel="noopener">Source code ↗</a><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
+        </article>
       </div>
-      <a href="#projects">Projects <span>↗</span></a
-      ><a href="#stack">Tech stack <span>↗</span></a
-      ><a href="#about">About me <span>↗</span></a
-      ><a href="Arsh_Resume.pdf" target="_blank" rel="noopener"
-        >Résumé <span>↗</span></a
-      ><a href="mailto:arshj347@gmail.com">Send an email <span>↗</span></a
-      ><button class="command-theme" type="button">
-        Switch theme <span>☼</span></button
-      ><small>Esc to close · Tab to navigate</small>
-    </dialog>
-    <div class="toast" role="status" aria-live="polite"></div>
-    <script src="script.js"></script>
-  </body>
+      <article class="api-project"><span class="api-mark" aria-hidden="true">N.</span><div><span class="project-label">04 — BACKEND / TEAM PROJECT</span><h3>NutriLens</h3><p>An API that checks ingredients against diets and allergies, stores scan history, and detects repeat scans.</p><span class="api-stack">Express · MongoDB Atlas · Gemini · Rate limiting</span></div><a class="round-link" href="https://github.com/Arsh2910/food-scanner-backend" target="_blank" rel="noopener" aria-label="View NutriLens source code">↗</a></article>
+    </section>
+
+    <section class="toolbox" id="toolbox" aria-labelledby="toolbox-title">
+      <div class="section-heading"><div><span class="section-number">02 / STACK</span><h2 id="toolbox-title">Tech stack.</h2></div><p class="small-note">Used across these projects.</p></div>
+      <div class="tech-grid" aria-label="Technologies and tools">
+          <div class="tech-tile" style="--i:0" aria-label="Node.js"><img src="https://skillicons.dev/icons?i=nodejs" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Node.js</span></div>
+          <div class="tech-tile" style="--i:1" aria-label="Express"><img src="https://skillicons.dev/icons?i=express" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Express</span></div>
+          <div class="tech-tile" style="--i:2" aria-label="TypeScript"><img src="https://skillicons.dev/icons?i=ts" width="34" height="34" alt="" loading="lazy" decoding="async"><span>TypeScript</span></div>
+          <div class="tech-tile" style="--i:3" aria-label="JavaScript"><img src="https://skillicons.dev/icons?i=js" width="34" height="34" alt="" loading="lazy" decoding="async"><span>JavaScript</span></div>
+          <div class="tech-tile" style="--i:4" aria-label="Zod"><img src="https://zod.dev/logo/logo-glow.png" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Zod</span></div>
+          <div class="tech-tile" style="--i:5" aria-label="JWT"><img src="https://cdn.simpleicons.org/jsonwebtokens" width="34" height="34" alt="" loading="lazy" decoding="async"><span>JWT</span></div>
+          <div class="tech-tile" style="--i:6" aria-label="PostgreSQL"><img src="https://skillicons.dev/icons?i=postgres" width="34" height="34" alt="" loading="lazy" decoding="async"><span>PostgreSQL</span></div>
+          <div class="tech-tile" style="--i:7" aria-label="Prisma"><img src="https://skillicons.dev/icons?i=prisma" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Prisma</span></div>
+          <div class="tech-tile" style="--i:8" aria-label="MongoDB"><img src="https://skillicons.dev/icons?i=mongodb" width="34" height="34" alt="" loading="lazy" decoding="async"><span>MongoDB</span></div>
+          <div class="tech-tile" style="--i:9" aria-label="Redis / Valkey"><img src="https://skillicons.dev/icons?i=redis" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Redis / Valkey</span></div>
+          <div class="tech-tile" style="--i:10" aria-label="BullMQ"><img src="https://bullmq.io/favicon.ico" width="34" height="34" alt="" loading="lazy" decoding="async"><span>BullMQ</span></div>
+          <div class="tech-tile" style="--i:11" aria-label="React"><img src="https://skillicons.dev/icons?i=react" width="34" height="34" alt="" loading="lazy" decoding="async"><span>React</span></div>
+          <div class="tech-tile" style="--i:14" aria-label="Vite"><img src="https://skillicons.dev/icons?i=vite" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Vite</span></div>
+          <div class="tech-tile" style="--i:15" aria-label="Vitest"><img src="https://skillicons.dev/icons?i=vitest" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Vitest</span></div>
+          <div class="tech-tile" style="--i:17" aria-label="Git"><img src="https://skillicons.dev/icons?i=git" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Git</span></div>
+          <div class="tech-tile" style="--i:20" aria-label="C++"><img src="https://skillicons.dev/icons?i=cpp" width="34" height="34" alt="" loading="lazy" decoding="async"><span>C++</span></div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-left"><span class="section-number">03 / ABOUT</span><h2 id="about-title">About me.</h2><p>I’m a B.Tech Computer Science student at IMSEC. My focus is backend engineering: data models, APIs, validation, background jobs, and keeping records correct when users edit or retry.</p><p>I also build the frontend and deploy my projects so people can use them.</p><div class="about-links"><a href="https://github.com/Arsh2910" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/mohd-arsh-28ab06328" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://leetcode.com/u/arsh2910/" target="_blank" rel="noopener">LeetCode ↗</a></div></div>
+      <div class="about-note"><span class="note-label">DETAILS</span><dl><div><dt>Based in</dt><dd>Ghaziabad, India</dd></div><div><dt>Studying</dt><dd>B.Tech · Computer Science</dd></div><div><dt>College</dt><dd>IMSEC · 2024–2028</dd></div><div><dt>Current focus</dt><dd>Backend &amp; system design</dd></div></dl><a href="Arsh_Resume.pdf" target="_blank" rel="noopener">View résumé ↗</a></div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div><span class="section-number">CONTACT</span><h2 id="contact-title">Get in touch.</h2><p>I’m open to backend internships and collaborations on web products.</p></div><div class="contact-actions"><a href="mailto:arshj347@gmail.com" class="email-link">arshj347@gmail.com ↗</a><button class="copy-email" type="button">Copy email <span aria-hidden="true">⧉</span></button></div></section>
+  </main>
+  <footer><span>© 2026 Mohd Arsh</span><a href="#top">Back to top ↑</a><button class="command-trigger" type="button" aria-label="Open quick navigation">⌘ / Ctrl K</button></footer>
+</div>
+<dialog id="image-viewer" aria-labelledby="image-title"><div class="viewer-bar"><h2 id="image-title">Project screenshot</h2><button class="viewer-close" aria-label="Close screenshot">×</button></div><img id="viewer-image" alt="" /><p>Product screenshot · Demo account details where shown</p></dialog>
+<dialog id="commands" aria-labelledby="command-title"><div class="dialog-heading"><h2 id="command-title">Where to?</h2><button class="command-close" aria-label="Close navigation">×</button></div><a href="#work">Selected work <span>01</span></a><a href="#toolbox">The toolbox <span>02</span></a><a href="#about">About Arsh <span>03</span></a><a href="#contact">Say hello <span>↗</span></a><button class="command-theme">Switch appearance <span>◐</span></button><p>Esc to close</p></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
 </html>
