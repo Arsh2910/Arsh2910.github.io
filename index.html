@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="theme-color" content="#eee7db" />
   <meta name="description" content="Mohd Arsh — backend-focused developer. Explore SplitCircle, Daybook, and the systems behind them." />
-  <title>Mohd Arsh — Backend-focused developer</title>
+  <title>Mohd Arsh — Full-stack developer</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("arsh-studio-theme")||"light"}catch{}</script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,48 +14,51 @@
 <div class="page">
   <header class="header">
     <a class="wordmark" href="#top" aria-label="Mohd Arsh, home"><img class="wordmark-avatar" src="assets/github-avatar.jpg" width="40" height="40" alt="" decoding="async" /><span>Mohd Arsh</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#toolbox">Toolbox</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#toolbox">Stack</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <button class="theme-button" type="button" aria-label="Switch to dark theme"><span aria-hidden="true">◐</span><span class="theme-label">Lights off</span></button>
   </header>
   <main id="main">
-    <section class="intro" id="top" aria-labelledby="intro-title">
+    <section class="intro paper-note" id="top" aria-labelledby="intro-title">
       <div class="intro-copy">
         <p class="eyebrow"><span class="status-dot"></span> Available for internships &amp; collaborations</p>
-        <h1 id="intro-title">Mohd Arsh.<br /><em>I build web products end to end.</em></h1>
-        <p class="intro-description">I’m a backend-focused developer in Ghaziabad. I design data models and APIs, handle retries and background jobs, and build the frontend people use.</p>
+        <h1 id="intro-title">Mohd<br />Arsh<span class="name-period">.</span></h1>
+        <p class="intro-role">Full-stack developer</p>
+        <p class="intro-description">I build web apps end to end, with a focus on the backend work that keeps them reliable.</p>
         <div class="intro-links"><a class="solid-link" href="#work">Explore my work <span>↘</span></a><a class="text-link" href="Arsh_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div>
       </div>
     </section>
 
-    <section class="work-section" id="work" aria-labelledby="work-title">
+    <section class="work-section" aria-labelledby="work-title">
       <div class="section-heading"><div><span class="section-number">01 / WORK</span><h2 id="work-title">Selected projects.</h2></div><span class="small-note">Live apps and source code ↓</span></div>
-      <article class="featured project">
+      <article class="featured project paper-note" id="work">
         <div class="feature-heading"><div><span class="project-label">01 — SHARED EXPENSES</span><h3>SplitCircle<span class="project-dot"></span></h3></div><span class="project-status">Full-stack · Live</span></div>
+        <span class="margin-scribble featured-scribble" aria-hidden="true">built end to end ↘</span>
         <button class="screenshot splitcircle-image" data-image="assets/splitcircle-dashboard.png" data-title="SplitCircle — dashboard" aria-label="Enlarge SplitCircle dashboard">
-          <img src="assets/splitcircle-dashboard.png" width="1716" height="917" alt="SplitCircle dashboard showing group expenses and invitations with demo account details" loading="lazy" decoding="async" />
+          <picture><source media="(max-width: 700px)" srcset="assets/splitcircle-dashboard-mobile.jpg" /><img src="assets/splitcircle-dashboard.png" width="1716" height="917" alt="SplitCircle dashboard showing group expenses and invitations with demo account details" loading="lazy" decoding="async" /></picture>
           <span class="image-action">Take a closer look ↗</span>
         </button>
         <div class="feature-details">
           <div><p>SplitCircle is an end-to-end expense-sharing platform. I built its financial model, API, background worker, and React interface. It handles multi-payer expenses, equal/exact/percentage splits, settlements, revision history, and safe retries.</p><div class="tags"><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Express</span><span>BullMQ</span><span>React</span></div></div>
           <div class="project-actions"><a class="solid-link" href="https://splitcircle12.vercel.app" target="_blank" rel="noopener">Open app ↗</a><a class="text-link" href="https://github.com/Arsh2910/expense-sharing-platform" target="_blank" rel="noopener">Explore the code ↗</a></div>
         </div>
-        <details class="build-note"><summary><span><span class="note-symbol">↳</span> How SplitCircle works <small>Financial model, history, background jobs</small></span><span class="expand-icon">+</span></summary><div class="build-content"><p><strong>Financial calculations.</strong> Integer minor units, equal/exact/percentage splits, and balance projections backed by PostgreSQL.</p><p><strong>Edits and retries.</strong> Expense revisions, settlement reversals, and idempotent writes preserve history and protect against duplicate requests.</p><p><strong>Queued email.</strong> A transactional outbox and BullMQ worker handle delivery using Redis/Valkey and Resend.</p></div></details>
+        <details class="build-note"><summary><span><span class="note-symbol">↳</span> How SplitCircle works <small>Financial model, history, background jobs</small></span><span class="expand-icon">+</span></summary><div class="build-content"><div class="build-paper-inner"><p><strong>Financial calculations.</strong> Integer minor units, equal/exact/percentage splits, and balance projections backed by PostgreSQL.</p><p><strong>Edits and retries.</strong> Expense revisions, settlement reversals, and idempotent writes preserve history and protect against duplicate requests.</p><p><strong>Queued email.</strong> A transactional outbox and BullMQ worker handle delivery using Redis/Valkey and Resend.</p></div></div></details>
       </article>
       <div class="project-pair">
-        <article class="project secondary">
-          <button class="screenshot daybook-image" data-image="assets/daybook-product.png" data-title="Daybook — homepage" aria-label="Enlarge Daybook homepage"><img src="assets/daybook-product.png" width="1864" height="991" loading="lazy" decoding="async" alt="Daybook’s warm editorial journal homepage" /><span class="image-action">View product ↗</span></button>
+        <article class="project secondary paper-note">
+          <button class="screenshot daybook-image" data-image="assets/daybook-product.png" data-title="Daybook — homepage" aria-label="Enlarge Daybook homepage"><picture><source media="(max-width: 700px)" srcset="assets/daybook-product-mobile.jpg" /><img src="assets/daybook-product.png" width="1864" height="991" loading="lazy" decoding="async" alt="Daybook’s warm editorial journal homepage" /></picture><span class="image-action">View product ↗</span></button>
           <div class="secondary-info"><span class="project-label">02 — CHALLENGE JOURNAL</span><div class="title-line"><h3>Daybook</h3><a href="https://daybook-one-swart.vercel.app" target="_blank" rel="noopener" aria-label="Open Daybook app">↗</a></div><p>Set a challenge duration, write daily entries, and track your mood and progress.</p><div class="tags"><span>React</span><span>Express</span><span>MongoDB</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Journal" target="_blank" rel="noopener">Source code ↗</a><a href="https://daybook-one-swart.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
         </article>
-        <article class="project secondary">
-          <button class="screenshot pathify-image" data-image="assets/goalweave-dashboard.png" data-title="Pathify / GoalWeave — dashboard" aria-label="Enlarge Pathify dashboard"><img src="assets/goalweave-dashboard.png" width="1716" height="917" loading="lazy" decoding="async" alt="GoalWeave dashboard for Pathify learning roadmaps, with demo account details" /><span class="image-action">View product ↗</span></button>
-          <div class="secondary-info"><span class="project-label">03 — LEARNING ROADMAPS</span><div class="title-line"><h3>Pathify <small>GoalWeave</small></h3><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener" aria-label="Open Pathify app">↗</a></div><p>Generate a goal-based learning roadmap with Gemini, then track milestones, progress, and streaks.</p><div class="tags"><span>React</span><span>MongoDB</span><span>Gemini</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Pathify-testing" target="_blank" rel="noopener">Source code ↗</a><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
+        <article class="project secondary paper-note">
+          <button class="screenshot pathify-image" data-image="assets/goalweave-dashboard.png" data-title="GoalWeave — dashboard" aria-label="Enlarge GoalWeave dashboard"><picture><source media="(max-width: 700px)" srcset="assets/goalweave-dashboard-mobile.jpg" /><img src="assets/goalweave-dashboard.png" width="1716" height="917" loading="lazy" decoding="async" alt="GoalWeave learning roadmap dashboard with demo account details" /></picture><span class="image-action">View product ↗</span></button>
+          <div class="secondary-info"><span class="project-label">03 — LEARNING ROADMAPS</span><div class="title-line"><h3>GoalWeave</h3><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener" aria-label="Open GoalWeave app">↗</a></div><p>Generate a goal-based learning roadmap with Gemini, then track milestones, progress, and streaks.</p><div class="tags"><span>React</span><span>MongoDB</span><span>Gemini</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Pathify-testing" target="_blank" rel="noopener">Source code ↗</a><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
         </article>
       </div>
-      <article class="api-project"><span class="api-mark" aria-hidden="true">N.</span><div><span class="project-label">04 — BACKEND / TEAM PROJECT</span><h3>NutriLens</h3><p>An API that checks ingredients against diets and allergies, stores scan history, and detects repeat scans.</p><span class="api-stack">Express · MongoDB Atlas · Gemini · Rate limiting</span></div><a class="round-link" href="https://github.com/Arsh2910/food-scanner-backend" target="_blank" rel="noopener" aria-label="View NutriLens source code">↗</a></article>
+      <article class="api-project paper-note"><span class="api-mark" aria-hidden="true">N.</span><div><span class="project-label">04 — BACKEND / TEAM PROJECT</span><h3>NutriLens</h3><p>An API that checks ingredients against diets and allergies, stores scan history, and detects repeat scans.</p><span class="api-stack">Express · MongoDB Atlas · Gemini · Rate limiting</span></div><a class="round-link" href="https://github.com/Arsh2910/food-scanner-backend" target="_blank" rel="noopener" aria-label="View NutriLens source code">↗</a></article>
     </section>
 
-    <section class="toolbox" id="toolbox" aria-labelledby="toolbox-title">
+    <section class="toolbox paper-note" id="toolbox" aria-labelledby="toolbox-title">
       <div class="section-heading"><div><span class="section-number">02 / STACK</span><h2 id="toolbox-title">Tech stack.</h2></div><p class="small-note">Used across these projects.</p></div>
+      <span class="margin-scribble toolbox-scribble" aria-hidden="true">my working kit ↙</span>
       <div class="tech-grid" aria-label="Technologies and tools">
           <div class="tech-tile" style="--i:0" aria-label="Node.js"><img src="https://skillicons.dev/icons?i=nodejs" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Node.js</span></div>
           <div class="tech-tile" style="--i:1" aria-label="Express"><img src="https://skillicons.dev/icons?i=express" width="34" height="34" alt="" loading="lazy" decoding="async"><span>Express</span></div>
@@ -76,11 +79,11 @@
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
+    <section class="about paper-note" id="about" aria-labelledby="about-title">
       <div class="about-left"><span class="section-number">03 / ABOUT</span><h2 id="about-title">About me.</h2><p>I’m a B.Tech Computer Science student at IMSEC. My focus is backend engineering: data models, APIs, validation, background jobs, and keeping records correct when users edit or retry.</p><p>I also build the frontend and deploy my projects so people can use them.</p><div class="about-links"><a href="https://github.com/Arsh2910" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/mohd-arsh-28ab06328" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://leetcode.com/u/arsh2910/" target="_blank" rel="noopener">LeetCode ↗</a></div></div>
       <div class="about-note"><span class="note-label">DETAILS</span><dl><div><dt>Based in</dt><dd>Ghaziabad, India</dd></div><div><dt>Studying</dt><dd>B.Tech · Computer Science</dd></div><div><dt>College</dt><dd>IMSEC · 2024–2028</dd></div><div><dt>Current focus</dt><dd>Backend &amp; system design</dd></div></dl><a href="Arsh_Resume.pdf" target="_blank" rel="noopener">View résumé ↗</a></div>
     </section>
-    <section class="contact" id="contact" aria-labelledby="contact-title"><div><span class="section-number">CONTACT</span><h2 id="contact-title">Get in touch.</h2><p>I’m open to backend internships and collaborations on web products.</p></div><div class="contact-actions"><a href="mailto:arshj347@gmail.com" class="email-link">arshj347@gmail.com ↗</a><button class="copy-email" type="button">Copy email <span aria-hidden="true">⧉</span></button></div></section>
+    <section class="contact paper-note" id="contact" aria-labelledby="contact-title"><div><span class="section-number">CONTACT</span><h2 id="contact-title">Get in touch.</h2><p>I’m open to backend internships and collaborations on web products.</p></div><div class="contact-actions"><a href="mailto:arshj347@gmail.com" class="email-link">arshj347@gmail.com ↗</a><button class="copy-email" type="button">Copy email <span aria-hidden="true">⧉</span></button></div></section>
   </main>
   <footer><span>© 2026 Mohd Arsh</span><a href="#top">Back to top ↑</a><button class="command-trigger" type="button" aria-label="Open quick navigation">⌘ / Ctrl K</button></footer>
 </div>

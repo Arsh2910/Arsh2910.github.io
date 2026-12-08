@@ -40,3 +40,126 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at ce
 @media(max-width:600px){body{background-size:22px 22px,100% 100%;background-attachment:scroll}.page{width:100%;padding-inline:18px;border:0}.intro{padding:48px 0 50px}.intro h1{font-size:34px;letter-spacing:-1.25px}.tech-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tech-tile{min-height:92px;border-radius:14px;gap:7px;padding:10px 3px}.tech-tile img,.tech-letter{width:30px;height:30px}.tech-tile>span:last-child{font-size:9px}.tech-tile:hover,.tech-tile:focus-visible,.tech-tile:nth-child(3n):hover,.tech-tile:nth-child(3n):focus-visible{transform:translateY(-3px) scale(1.02)}}
 @media(prefers-reduced-motion:reduce){.tech-tile:hover,.tech-tile:focus-visible,.tech-tile:nth-child(3n):hover,.tech-tile:nth-child(3n):focus-visible,.tech-tile:hover img,.tech-tile:focus-visible img{transform:none}}
 /* Keep the dot texture moving with the document to avoid fixed-background repaints while scrolling. */
+
+/* Pinboard redesign: real portfolio content arranged as a wall of paper notes. */
+:root{--wall:#eee7db;--ink:#1d271e;--muted:#506056;--line:#c9c3b4;--paper:#f8f1e2;--cream:#f8f1e2;--sage:#dfe7d2;--butter:#f5e7b9;--peach:#f1d8c4;--charcoal:#303632;--green:#244735;--green-text:#fffaf0;--accent:#cd704f;--shadow:0 2px 4px #4e3c2512,0 14px 30px #4e3c2521;--paper-line:#746c5b2b}
+:root[data-theme=dark]{--wall:#1c211e;--ink:#ebe8dc;--muted:#b1b8ad;--line:#505a50;--paper:#353c34;--cream:#353c34;--sage:#344b3e;--butter:#514b34;--peach:#4c3c37;--charcoal:#151b18;--green:#d2e3c7;--green-text:#1b291f;--accent:#e6a07c;--shadow:0 2px 4px #0003,0 14px 30px #0005;--paper-line:#ddd4b72b}
+html{scroll-padding-top:24px}
+body{background:var(--wall);background-image:radial-gradient(#7e745217 .65px,transparent .7px),linear-gradient(115deg,#fff5,transparent 25%,#60533e07 70%,transparent);background-size:7px 7px,100% 100%;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.48}
+.page{width:min(1560px,100% - 74px);padding:0;background:transparent;border:0}
+.header{z-index:4;border:0;padding:21px 4px 12px;gap:28px;font-family:var(--sans)}
+.wordmark{gap:10px;font-size:13px;font-weight:600}.wordmark-avatar{width:34px;height:34px;border-radius:8px;border:2px solid var(--cream);box-shadow:0 3px 9px #0002}
+.header nav{gap:34px;font:600 15px Georgia,"Times New Roman",serif}.header nav a:after{height:2px}.theme-button{min-width:44px;min-height:36px;justify-content:center;background:var(--cream);border-color:var(--line);box-shadow:0 3px 8px #0001}.theme-button:hover{background:var(--sage)}
+main{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.32fr) minmax(0,.98fr);grid-template-areas:"intro featured daybook" "toolbox featured goalweave" "about nutrilens contact";gap:24px;align-items:stretch;padding:27px 0 35px}
+.work-section,.project-pair{display:contents}.work-section>.section-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.intro,.featured,.secondary,.toolbox,.about,.api-project,.contact{position:relative;min-width:0;isolation:isolate;border:1px solid var(--paper-line);border-radius:3px;background:var(--cream);box-shadow:var(--shadow);padding:25px;transform:rotate(var(--tilt,0deg));transition:transform .36s cubic-bezier(.2,.8,.2,1),box-shadow .36s ease}
+.intro:hover,.featured:hover,.secondary:hover,.toolbox:hover,.about:hover,.api-project:hover,.contact:hover{transform:translateY(-5px) rotate(0deg);box-shadow:0 6px 9px #4e3c2515,0 24px 42px #4e3c2526}
+.intro:before,.secondary:before,.about:before,.contact:before{content:"";position:absolute;z-index:3;top:-12px;left:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe5a1,#c39237 55%,#80571d 90%);box-shadow:0 3px 5px #0003;transform:translateX(-50%)}
+.featured:before,.toolbox:before,.api-project:before{content:"";position:absolute;z-index:3;top:-12px;left:50%;width:88px;height:30px;background:#ead9b9b8;border:1px solid #fff7;box-shadow:0 2px 4px #3d332017;transform:translateX(-50%) rotate(-4deg)}
+.intro{grid-area:intro;--tilt:-1deg;display:flex;flex-direction:column;justify-content:center;padding:32px 31px;min-height:360px}
+.eyebrow,.project-label,.section-number,.note-label{font:700 9px/1.5 var(--sans);letter-spacing:1.6px;color:var(--muted)}.intro .eyebrow{margin:0 0 13px}.status-dot{background:#59836a}
+.intro h1{font-size:clamp(54px,5vw,79px);line-height:.94;letter-spacing:-3px;font-weight:500}.name-period{color:#47765e}.intro-role{margin-top:20px;font:italic clamp(21px,2.25vw,32px)/1.2 Georgia,"Times New Roman",serif}.intro-description{margin-top:24px;font:16px/1.58 Georgia,"Times New Roman",serif;color:var(--ink)}
+.intro-links{gap:11px;margin-top:27px;flex-wrap:wrap}.intro .solid-link,.intro .text-link{font:600 11px var(--sans);min-height:38px;padding:10px 12px;border:1px solid #9fae9e;background:#dbe6d5;color:#243b2d;box-shadow:0 3px 6px #0001}.intro .solid-link:hover{box-shadow:0 6px 10px #0002;transform:translateY(-2px)}.intro .text-link{display:inline-flex;align-items:center;border-color:var(--line);background:transparent;color:var(--ink)}
+.featured{grid-area:featured;--tilt:.35deg;background:var(--sage);display:flex;flex-direction:column;align-self:start;padding:27px 26px 20px;overflow:visible}
+.feature-heading{padding:0;display:block}.feature-heading .project-label{margin-bottom:5px}.feature-heading h3{font-size:clamp(31px,3vw,44px);font-weight:500;letter-spacing:-1.3px}.project-dot{width:7px;height:7px;background:#5e8561;vertical-align:middle}.project-status{position:absolute;top:29px;right:26px;border:0;font:700 9px var(--sans);letter-spacing:1px;padding:0;color:var(--muted)}
+.featured .screenshot{margin-top:17px;border:9px solid #fcfaf2;border-bottom-width:15px;border-radius:1px;background:#fcfaf2;box-shadow:0 4px 14px #263b2e2b;aspect-ratio:1.9;padding:0;overflow:hidden;transform:rotate(-1.2deg)}.featured .screenshot img{height:100%;min-height:0;object-fit:cover;object-position:top;border-radius:0;box-shadow:none}.featured .screenshot:hover img{transform:scale(1.025)}.featured .image-action{bottom:10px;right:10px}
+.feature-details{display:block;padding:18px 0 0}.feature-details p{font:13px/1.6 var(--sans);margin:0;max-width:none;color:var(--ink)}.feature-details .tags{margin-top:14px;gap:6px}.feature-details .tags span,.secondary .tags span{font:10px var(--sans);padding:5px 8px;border:1px solid #60705c55;border-radius:24px;color:var(--ink);background:#fff5}
+.project-actions{flex-direction:row;justify-content:flex-start;align-items:center;gap:18px;margin-top:17px;text-align:left}.project-actions .solid-link{padding:9px 13px;font:600 11px var(--sans);background:#244735;color:#fffaf0;border-radius:4px;min-height:37px}.project-actions .text-link{font:600 11px var(--sans);padding:4px 0;border-color:#61705e}
+.build-note{margin:18px 0 0;border-top:1px solid #677c653f}.build-note summary{padding:12px 0;font:600 11px var(--sans)}.build-note summary small{font-size:9px}.build-content{display:block;min-height:0;margin:0 -9px -8px;padding:0;transform-origin:top center}.build-paper-inner{display:grid;gap:10px;padding:15px 12px 18px;background:color-mix(in srgb,var(--sage) 86%,var(--cream));border-top:1px dashed color-mix(in srgb,var(--ink) 23%,transparent);border-bottom:3px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 10px 15px #0002,inset 0 9px 10px -12px #0008}.build-content p{font:11px/1.55 var(--sans);color:var(--ink)}.build-content strong{margin:0}
+.secondary{border:1px solid var(--paper-line);padding:20px;display:flex;flex-direction:column;gap:0}.project-pair .secondary:first-child{grid-area:daybook;--tilt:.8deg;background:var(--butter)}.project-pair .secondary:last-child{grid-area:goalweave;--tilt:-.75deg;background:var(--peach)}
+.secondary .screenshot{order:2;margin:10px 0 0;padding:0;border:6px solid #fbf7ef;border-bottom-width:10px;background:#fbf7ef;border-radius:1px;aspect-ratio:1.88;box-shadow:0 4px 10px #352c201f;overflow:hidden;transform:rotate(-1deg)}.secondary .screenshot img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:top}.secondary .screenshot:hover img{transform:scale(1.03)}.secondary .image-action{bottom:6px;right:6px}.secondary-info{display:contents}.secondary-info .project-label{order:0}.secondary-info .title-line{order:1;margin:3px 0 0}.secondary-info h3{font-size:clamp(25px,2.3vw,34px);font-weight:500;letter-spacing:-1px}.title-line small{font-size:10px}.title-line>a{font-size:26px}.secondary-info>p{order:1;font:italic 13px/1.4 Georgia,"Times New Roman",serif;color:var(--ink);margin:0}.secondary .tags{display:none}.secondary-links{order:3;gap:15px;margin-top:auto;padding-top:13px;font:600 10px var(--sans)}
+.toolbox{grid-area:toolbox;--tilt:.75deg;background:var(--sage);padding:25px 22px;margin:0}.toolbox .section-heading{border:0;padding:0;display:block}.toolbox h2,.about h2,.contact h2{font-size:clamp(25px,2.2vw,34px);letter-spacing:-.8px;font-weight:500;margin:4px 0 0}.toolbox .small-note{display:block;margin:2px 0 14px;font:11px var(--sans);color:var(--muted)}.tech-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0}.tech-tile{min-height:56px;gap:4px;padding:6px 2px;background:#fff9;border-radius:7px;box-shadow:0 2px 3px #0001;border-color:#0002}.tech-tile:after{display:none}.tech-tile img{width:24px;height:24px}.tech-tile>span:last-child{font-size:8px;letter-spacing:0}.tech-tile:hover,.tech-tile:nth-child(3n):hover{transform:translateY(-4px) rotate(0deg) scale(1.03);border-radius:7px}.tech-tile:hover img{transform:translateY(-2px) scale(1.06)}
+.about{grid-area:about;--tilt:-.55deg;display:block;padding:24px;min-height:235px}.about .section-number{display:block}.about h2{margin-bottom:15px}.about-left>p{font:13px/1.56 var(--sans);color:var(--ink);margin-top:10px}.about-left>p:nth-of-type(2){display:none}.about-links{margin-top:17px;gap:13px;font:600 10px var(--sans)}.about-note{display:none}
+.api-project{grid-area:nutrilens;--tilt:.35deg;display:grid;grid-template-columns:42px 1fr 34px;gap:12px;align-content:center;min-height:235px;padding:24px;background:var(--butter)}.api-mark{background:#fff7;border-radius:3px;font-size:24px}.api-project h3{font-size:27px;font-weight:500}.api-project p{font:12px/1.5 var(--sans);color:var(--ink)}.api-stack{font-size:10px;color:var(--muted)}.round-link{width:34px;height:34px;border-radius:4px}
+.contact{grid-area:contact;--tilt:-.6deg;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;min-height:235px;padding:25px;background:var(--charcoal);color:#fff8e8}.contact .section-number{opacity:.7}.contact h2{margin:2px 0 0}.contact p{font:12px/1.5 var(--sans);margin-top:7px;max-width:none}.contact-actions{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;margin-top:17px}.email-link{display:block;padding:10px 12px;background:#f5edda;color:#252d27;border:0;border-radius:4px;font:600 11px var(--sans);overflow-wrap:anywhere}.copy-email{padding:9px 10px;border-radius:4px;font:10px var(--sans)}.copy-email span{margin-left:3px}
+footer{border-top:1px solid var(--line);padding:18px 4px 30px;font:10px var(--sans)}.command-trigger{font:10px var(--sans)}
+dialog{font-family:var(--sans)}#image-viewer{background:var(--cream)}#commands{background:var(--cream)}.toast{font-family:var(--sans)}
+@media(max-width:1100px){.page{width:calc(100% - 44px)}main{grid-template-columns:1fr 1.15fr;grid-template-areas:"intro featured" "daybook featured" "goalweave toolbox" "about contact" "nutrilens nutrilens";gap:20px}.intro{min-height:330px}.featured{min-height:0}.secondary .screenshot{aspect-ratio:1.95}.api-project{min-height:175px}.about,.contact{min-height:250px}}
+@media(max-width:700px){html{scroll-padding-top:12px}.page{width:100%;padding:0 16px}.header{padding:14px 0 7px;gap:12px;flex-wrap:wrap}.wordmark{font-size:11px}.wordmark-avatar{width:30px;height:30px}.header nav{order:3;width:100%;justify-content:space-between;gap:10px;margin:0;padding:7px 0;font:600 13px Georgia,"Times New Roman",serif}.header nav a[href="#toolbox"]{display:inline}.theme-button{margin-left:auto;min-width:39px;min-height:36px}.theme-label{display:none}main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "featured" "daybook" "goalweave" "toolbox" "about" "nutrilens" "contact";gap:20px;padding-top:19px}.intro,.featured,.secondary,.toolbox,.about,.api-project,.contact{transform:none!important;border-radius:3px}.intro:hover,.featured:hover,.secondary:hover,.toolbox:hover,.about:hover,.api-project:hover,.contact:hover{transform:translateY(-3px)!important}.intro{min-height:0;padding:33px 27px 29px}.intro h1{font-size:66px}.intro-role{font-size:26px}.intro-description{font-size:15px}.featured{padding:23px 19px 18px}.feature-heading h3{font-size:35px}.project-status{top:25px;right:19px;font-size:8px}.featured .screenshot{aspect-ratio:1.7}.featured .screenshot img{object-position:top left}.feature-details{padding-top:14px}.feature-details p{font-size:12px}.project-actions{gap:10px;flex-wrap:wrap}.build-note{margin-top:14px}.secondary{min-height:0;padding:20px}.secondary .screenshot{aspect-ratio:1.85}.secondary-info h3{font-size:31px}.tech-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.toolbox,.about,.contact{min-height:0}.api-project{min-height:175px}.contact h2{font-size:30px}footer{padding-bottom:24px}.command-trigger{display:none}}
+@media(max-width:370px){.header nav{font-size:12px}.intro h1{font-size:58px}.tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-heading h3{font-size:31px}.feature-details .tags span{font-size:9px}.project-status{display:none}}
+@media(prefers-reduced-motion:reduce){.intro,.featured,.secondary,.toolbox,.about,.api-project,.contact,.intro:hover,.featured:hover,.secondary:hover,.toolbox:hover,.about:hover,.api-project:hover,.contact:hover{transform:none!important}.featured .screenshot:hover img,.secondary .screenshot:hover img{transform:none}}
+
+/* Paper has quiet texture at rest, then lifts from its attachment point. */
+.paper-note{
+  z-index:1;
+  transform-origin:50% 0;
+  background-image:linear-gradient(140deg,#fff6,transparent 38%,#00000008);
+  box-shadow:var(--shadow),inset 0 1px 0 #fff8,inset 0 -3px 6px #00000008;
+  transition:transform .48s cubic-bezier(.2,1.25,.3,1),box-shadow .4s ease,
+    opacity .42s ease var(--arrival-delay,0ms),
+    translate .58s cubic-bezier(.2,1.22,.3,1) var(--arrival-delay,0ms),
+    scale .58s cubic-bezier(.2,1.22,.3,1) var(--arrival-delay,0ms);
+}
+.paper-note::after{
+  content:"";position:absolute;right:-1px;bottom:-1px;z-index:2;
+  width:20px;height:20px;pointer-events:none;
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--wall) 62%,var(--cream)),color-mix(in srgb,var(--wall) 28%,var(--cream)));
+  filter:drop-shadow(-2px -2px 2px #0003);opacity:.75;
+  transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.2,.3,1);
+}
+.paper-note:hover::after{opacity:1;transform:translate(-2px,-2px)}
+.contact.paper-note{background-image:linear-gradient(140deg,#ffffff12,transparent 40%,#00000012)}
+
+/* Pins, masking tape and one bent paper clip give the notes different attachments. */
+.project-pair .secondary:last-child::before{
+  top:-12px;width:76px;height:25px;border:1px solid #fff7;border-radius:1px;
+  background:#e8d7b6bc;box-shadow:0 2px 4px #3d332017;
+  transform:translateX(-50%) rotate(5deg);
+}
+.toolbox::before{
+  top:-23px;left:37px;width:18px;height:41px;border:3px solid #929b91;border-radius:12px;
+  background:transparent;box-shadow:inset 0 0 0 3px var(--sage),inset 0 0 0 5px #929b91,0 2px 3px #0002;
+  transform:rotate(25deg);
+}
+
+/* Small margin marks read as pen notes without competing with the project text. */
+.margin-scribble{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;color:var(--accent);font:italic 12px/1.1 "Segoe Print","Bradley Hand",cursive;letter-spacing:-.4px;transform:rotate(-6deg)}
+.featured-scribble{top:91px;right:22px}
+.toolbox-scribble{top:32px;right:22px;transform:rotate(5deg)}
+
+@media(hover:hover) and (pointer:fine){
+  .paper-note:hover{z-index:2;transform:translateY(-7px) rotate(0deg);box-shadow:0 6px 10px #32291d20,0 23px 38px #32291d30,inset 0 1px 0 #fff9}
+}
+.paper-note:active{transform:translateY(-2px) rotate(0deg) scale(.995);box-shadow:0 4px 8px #32291d24,0 15px 25px #32291d26}
+.featured.paper-open{box-shadow:0 5px 9px #32291d24,0 24px 42px #32291d32,inset 0 1px 0 #fff8}
+.featured.paper-open .build-paper-inner{box-shadow:0 15px 22px #0003,inset 0 9px 10px -12px #0008}
+
+/* Notes arrive once as the wall scrolls; the expanding paper still drives normal grid reflow. */
+.paper-entrance .paper-note:not(.is-visible){opacity:0;translate:0 17px;scale:.985}
+.paper-entrance .paper-note.is-visible{opacity:1;translate:0 0;scale:1}
+@media(hover:none){.paper-note:hover{transform:none!important}.paper-note:active{transform:translateY(-2px) scale(.995)!important}}
+@media(max-width:700px){.featured-scribble{display:none}.paper-note::after{width:16px;height:16px}}
+@media(max-width:370px){.toolbox-scribble{display:none}}
+@media(prefers-reduced-motion:reduce){.paper-entrance .paper-note{opacity:1!important;translate:none!important;scale:1!important}.paper-note:active{transform:none!important}}
+
+/* A phone shows one readable note at a time, with the project story kept together. */
+.screenshot picture{display:block;width:100%;height:100%}
+@media(max-width:700px){
+  main{grid-template-areas:"intro" "featured" "daybook" "goalweave" "nutrilens" "toolbox" "about" "contact";gap:17px}
+  .paper-note{box-shadow:0 2px 4px #00000013,0 9px 18px #0000001c}
+  .paper-note::after,.margin-scribble{display:none}
+  .paper-entrance .paper-note{opacity:1!important;translate:none!important;scale:1!important}
+  .intro:before,.secondary:before,.about:before,.contact:before{top:-8px;width:15px;height:15px}
+  .featured:before,.api-project:before,.project-pair .secondary:last-child:before{top:-9px;width:64px;height:19px}
+  .toolbox:before{transform:rotate(25deg) scale(.8)}
+  .eyebrow,.project-label,.section-number,.note-label{font-size:10px}
+  .intro{padding:31px 25px 27px}
+  .intro-description{font-size:15px;line-height:1.65}
+  .feature-details p,.about-left>p,.api-project p,.contact p{font-size:14px;line-height:1.65}
+  .secondary-info>p{font-size:14px;line-height:1.55}
+  .feature-details .tags span,.secondary .tags span{font-size:11px}
+  .project-status{font-size:9px}
+  .project-actions .solid-link,.project-actions .text-link,.secondary-links,.about-links,.email-link{font-size:12px}
+  .header nav a,.theme-button,.intro-links a,.project-actions a,.secondary-links a,.about-links a,.email-link,.copy-email{min-height:44px;display:inline-flex;align-items:center}
+  .project-actions .solid-link{min-height:44px}
+  .round-link{width:40px;height:40px}
+  .build-note summary{min-height:48px;font-size:13px}
+  .build-note summary small{display:none}
+  .build-content p{font-size:13px;line-height:1.6}
+  .api-stack,.copy-email{font-size:11px}
+  .tech-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tech-tile{min-height:75px;padding:9px 4px;gap:6px}
+  .tech-tile img{width:27px;height:27px}
+  .tech-tile>span:last-child{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+}
