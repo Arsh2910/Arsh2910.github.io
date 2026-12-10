@@ -8,6 +8,7 @@
   <title>Mohd Arsh — Full-stack developer</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("arsh-studio-theme")||"light"}catch{}</script>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="stickers.css" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,16 +45,16 @@
         <details class="build-note"><summary><span><span class="note-symbol">↳</span> How SplitCircle works <small>Financial model, history, background jobs</small></span><span class="expand-icon">+</span></summary><div class="build-content"><div class="build-paper-inner"><p><strong>Financial calculations.</strong> Integer minor units, equal/exact/percentage splits, and balance projections backed by PostgreSQL.</p><p><strong>Edits and retries.</strong> Expense revisions, settlement reversals, and idempotent writes preserve history and protect against duplicate requests.</p><p><strong>Queued email.</strong> A transactional outbox and BullMQ worker handle delivery using Redis/Valkey and Resend.</p></div></div></details>
       </article>
       <div class="project-pair">
-        <article class="project secondary paper-note">
+        <article class="project secondary paper-note" data-sticker-area="daybook">
           <button class="screenshot daybook-image" data-image="assets/daybook-product.png" data-title="Daybook — homepage" aria-label="Enlarge Daybook homepage"><picture><source media="(max-width: 700px)" srcset="assets/daybook-product-mobile.jpg" /><img src="assets/daybook-product.png" width="1864" height="991" loading="lazy" decoding="async" alt="Daybook’s warm editorial journal homepage" /></picture><span class="image-action">View product ↗</span></button>
           <div class="secondary-info"><span class="project-label">02 — CHALLENGE JOURNAL</span><div class="title-line"><h3>Daybook</h3><a href="https://daybook-one-swart.vercel.app" target="_blank" rel="noopener" aria-label="Open Daybook app">↗</a></div><p>Set a challenge duration, write daily entries, and track your mood and progress.</p><div class="tags"><span>React</span><span>Express</span><span>MongoDB</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Journal" target="_blank" rel="noopener">Source code ↗</a><a href="https://daybook-one-swart.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
         </article>
-        <article class="project secondary paper-note">
+        <article class="project secondary paper-note" data-sticker-area="goalweave">
           <button class="screenshot pathify-image" data-image="assets/goalweave-dashboard.png" data-title="GoalWeave — dashboard" aria-label="Enlarge GoalWeave dashboard"><picture><source media="(max-width: 700px)" srcset="assets/goalweave-dashboard-mobile.jpg" /><img src="assets/goalweave-dashboard.png" width="1716" height="917" loading="lazy" decoding="async" alt="GoalWeave learning roadmap dashboard with demo account details" /></picture><span class="image-action">View product ↗</span></button>
           <div class="secondary-info"><span class="project-label">03 — LEARNING ROADMAPS</span><div class="title-line"><h3>GoalWeave</h3><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener" aria-label="Open GoalWeave app">↗</a></div><p>Generate a goal-based learning roadmap with Gemini, then track milestones, progress, and streaks.</p><div class="tags"><span>React</span><span>MongoDB</span><span>Gemini</span></div><div class="secondary-links"><a href="https://github.com/Arsh2910/Pathify-testing" target="_blank" rel="noopener">Source code ↗</a><a href="https://trail-head-six.vercel.app" target="_blank" rel="noopener">Live app ↗</a></div></div>
         </article>
       </div>
-      <article class="api-project paper-note"><span class="api-mark" aria-hidden="true">N.</span><div><span class="project-label">04 — BACKEND / TEAM PROJECT</span><h3>NutriLens</h3><p>An API that checks ingredients against diets and allergies, stores scan history, and detects repeat scans.</p><span class="api-stack">Express · MongoDB Atlas · Gemini · Rate limiting</span></div><a class="round-link" href="https://github.com/Arsh2910/food-scanner-backend" target="_blank" rel="noopener" aria-label="View NutriLens source code">↗</a></article>
+      <article class="api-project paper-note" data-sticker-area="nutrilens"><span class="api-mark" aria-hidden="true">N.</span><div><span class="project-label">04 — BACKEND / TEAM PROJECT</span><h3>NutriLens</h3><p>An API that checks ingredients against diets and allergies, stores scan history, and detects repeat scans.</p><span class="api-stack">Express · MongoDB Atlas · Gemini · Rate limiting</span></div><a class="round-link" href="https://github.com/Arsh2910/food-scanner-backend" target="_blank" rel="noopener" aria-label="View NutriLens source code">↗</a></article>
     </section>
 
     <section class="toolbox paper-note" id="toolbox" aria-labelledby="toolbox-title">
@@ -90,6 +91,33 @@
 <dialog id="image-viewer" aria-labelledby="image-title"><div class="viewer-bar"><h2 id="image-title">Project screenshot</h2><button class="viewer-close" aria-label="Close screenshot">×</button></div><img id="viewer-image" alt="" /><p>Product screenshot · Demo account details where shown</p></dialog>
 <dialog id="commands" aria-labelledby="command-title"><div class="dialog-heading"><h2 id="command-title">Where to?</h2><button class="command-close" aria-label="Close navigation">×</button></div><a href="#work">Selected work <span>01</span></a><a href="#toolbox">The toolbox <span>02</span></a><a href="#about">About Arsh <span>03</span></a><a href="#contact">Say hello <span>↗</span></a><button class="command-theme">Switch appearance <span>◐</span></button><p>Esc to close</p></dialog>
 <div class="toast" role="status" aria-live="polite"></div>
+<button class="sticker-editor-launch" type="button" hidden>Edit stickers</button>
+<aside class="sticker-editor" aria-labelledby="sticker-editor-title" hidden>
+  <div class="sticker-editor-header">
+    <h2 id="sticker-editor-title">Stickers</h2>
+    <button class="sticker-minimize" type="button" aria-expanded="true" aria-controls="sticker-editor-body">Minimize</button>
+    <button class="sticker-editor-close" type="button">Done</button>
+  </div>
+  <div id="sticker-editor-body" class="sticker-editor-body">
+    <p>Scroll to a spot, pick a sticker, then drag it into place.</p>
+    <input class="sticker-search" type="search" aria-label="Search Trazo stickers" placeholder="Search Trazo stickers" />
+    <p class="sticker-catalog-status" role="status"></p>
+    <div class="sticker-catalog" aria-label="Trazo stickers"></div>
+    <fieldset class="sticker-controls" disabled>
+      <legend class="sticker-selection">Select a sticker on the page</legend>
+      <label>Size <input class="sticker-size" type="range" min="32" max="280" /> <output class="sticker-size-value"></output></label>
+      <label>Rotate <input class="sticker-rotation" type="range" min="-180" max="180" /> <output class="sticker-rotation-value"></output></label>
+      <button class="sticker-remove" type="button">Remove sticker</button>
+    </fieldset>
+    <div class="sticker-editor-footer">
+      <a href="https://trazo.akoder.xyz/" target="_blank" rel="noopener">Art by Trazo ↗</a>
+      <button class="sticker-save" type="button">Save layout file</button>
+    </div>
+    <p class="sticker-draft-status" role="status"></p>
+  </div>
+</aside>
 <script src="script.js"></script>
+<script src="stickers-layout.js"></script>
+<script src="stickers.js"></script>
 </body>
 </html>
