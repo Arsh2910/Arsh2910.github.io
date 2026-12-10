@@ -3,6 +3,7 @@
   const launch = document.querySelector(".sticker-editor-launch");
   const panel = document.querySelector(".sticker-editor");
   const search = panel.querySelector(".sticker-search");
+  const instructions = panel.querySelector(".sticker-instructions");
   const catalogGrid = panel.querySelector(".sticker-catalog");
   const catalogStatus = panel.querySelector(".sticker-catalog-status");
   const draftStatus = panel.querySelector(".sticker-draft-status");
@@ -24,6 +25,8 @@
   const storageKey = `portfolio-stickers:${location.pathname}`;
   const entries = new Map();
   const catalog = new Map();
+  const compactScreen = matchMedia("(max-width: 1440px)");
+  const phoneScreen = matchMedia("(max-width: 700px)");
   let catalogLoading = false;
   let editing = false;
   let selected = null;
@@ -33,26 +36,48 @@
     return Math.min(max, Math.max(min, value));
   }
 
+  function readPosition(value) {
+    if (!value || !areas.has(value.area)) return null;
+    const { area, x, y, top, size, rotation } = value;
+    if (![x, size, rotation].every(Number.isFinite)) return null;
+    if (!Number.isFinite(top) && !Number.isFinite(y)) return null;
+    return {
+      area, x: clamp(x, 0, 1),
+      ...(Number.isFinite(top) ? { top: Math.max(top, 0) } : { y: clamp(y, 0, 1) }),
+      size: clamp(size, 32, 280), rotation: clamp(rotation, -180, 180),
+    };
+  }
+
   function readLayout(value) {
     if (!Array.isArray(value)) return [];
-    return value.filter(item => item
-      && typeof item.sticker === "string"
-      && /^[a-z0-9-]+$/.test(item.sticker)
-      && areas.has(item.area)
-      && [item.x, item.y, item.size, item.rotation].every(Number.isFinite)
-    ).map(({ sticker, area, x, y, size, rotation }) => ({
-      sticker, area, x: clamp(x, 0, 1), y: clamp(y, 0, 1),
-      size: clamp(size, 32, 280), rotation: clamp(rotation, -180, 180),
-    }));
+    const layout = [];
+    for (const item of value) {
+      const position = readPosition(item);
+      if (!position || typeof item.sticker !== "string" || !/^[a-z0-9-]+$/.test(item.sticker)) continue;
+      const entry = { sticker: item.sticker, ...position };
+      for (const mode of ["compact", "phone"]) {
+        const variant = readPosition(item[mode]);
+        if (variant) entry[mode] = variant;
+      }
+      layout.push(entry);
+    }
+    return layout;
   }
 
   const published = readLayout(window.portfolioStickerLayout);
   const baseline = JSON.stringify(published);
+  const desktopLayout = published.map(({ compact, phone, ...desktop }) => desktop);
   let placements = published;
   if (canEdit) {
     try {
       const draft = JSON.parse(localStorage.getItem(storageKey));
-      if (draft?.baseline === baseline) placements = readLayout(draft.placements);
+      if (draft?.baseline === baseline) {
+        placements = readLayout(draft.placements);
+      } else if (draft?.baseline === JSON.stringify(desktopLayout)) {
+        // Carry the new responsive defaults into existing desktop-only drafts.
+        const defaults = new Map(desktopLayout.map((item, index) => [JSON.stringify(item), published[index]]));
+        placements = readLayout(draft.placements).map(item => defaults.get(JSON.stringify(item)) ?? item);
+      }
     } catch {
       // File previews can have browser storage disabled.
     }
@@ -81,19 +106,34 @@
     return catalog.get(id)?.name ?? id.replaceAll("-", " ");
   }
 
+  function layoutMode() {
+    return phoneScreen.matches ? "phone" : compactScreen.matches ? "compact" : "desktop";
+  }
+
+  function editPosition(item) {
+    const mode = layoutMode();
+    if (mode === "desktop") return item;
+    return item[mode] ??= readPosition(item);
+  }
+
   function position(item) {
     const target = entries.get(item);
-    const layer = layers.get(item.area);
+    const mode = layoutMode();
+    const placement = item[mode] ?? item;
+    const layer = layers.get(placement.area);
     if (target.parentElement !== layer) layer.append(target);
-    target.style.left = `${item.x * 100}%`;
-    target.style.top = `${item.y * 100}%`;
-    target.style.setProperty("--sticker-size", `${item.size}px`);
-    target.style.setProperty("--sticker-rotation", `${item.rotation}deg`);
+    target.style.left = `${placement.x * 100}%`;
+    target.style.top = placement.top === undefined ? `${placement.y * 100}%` : `${placement.top}px`;
+    target.style.setProperty("--sticker-size", `${placement.size}px`);
+    const referenceWidth = mode === "phone" && item.phone ? 360 : mode === "compact" && item.compact ? 850 : 1560;
+    target.style.setProperty("--sticker-fluid-size", `calc(100vw * ${placement.size / referenceWidth})`);
+    target.style.setProperty("--sticker-rotation", `${placement.rotation}deg`);
   }
 
   function render() {
     if (drag && page.hasPointerCapture(drag.pointerId)) page.releasePointerCapture(drag.pointerId);
     drag = null;
+    if (instructions) instructions.textContent = `Editing the ${layoutMode()} layout. Pick a sticker, then drag it into place.`;
     for (const layer of layers.values()) {
       layer.setAttribute("aria-hidden", String(!editing));
       layer.replaceChildren();
@@ -115,6 +155,9 @@
     }
     select(selected);
   }
+
+  compactScreen.addEventListener("change", render);
+  phoneScreen.addEventListener("change", render);
 
   function spot(x, y) {
     const bounds = pageLayer.getBoundingClientRect();
@@ -146,8 +189,9 @@
     controls.disabled = !item;
     controls.querySelector("legend").textContent = item ? nameOf(item.sticker) : "Select a sticker on the page";
     if (!item) return;
-    sizeInput.value = item.size;
-    rotationInput.value = item.rotation;
+    const placement = item[layoutMode()] ?? item;
+    sizeInput.value = placement.size;
+    rotationInput.value = placement.rotation;
     showDimensions();
   }
 
@@ -169,10 +213,12 @@
     const bounds = pageLayer.getBoundingClientRect();
     const picker = panel.getBoundingClientRect();
     const left = Math.max(0, bounds.left);
-    const pickerBesidePage = innerWidth > 700;
+    const pickerBesidePage = !phoneScreen.matches;
     const right = Math.min(bounds.right, pickerBesidePage ? picker.left : innerWidth);
     const height = pickerBesidePage ? innerHeight : picker.top;
     const item = { sticker, ...spot((left + right) / 2, height * 0.46), size: 112, rotation: 0 };
+    const mode = layoutMode();
+    if (mode !== "desktop") editPosition(item).size = mode === "phone" ? 56 : 88;
     placements = [...placements, item];
     selected = item;
     render();
@@ -216,7 +262,7 @@
     drag = null;
     if (!moved) return;
     if (event.type === "pointerup") {
-      Object.assign(item, spot(event.clientX - offsetX, event.clientY - offsetY));
+      moveSticker(item, event.clientX - offsetX, event.clientY - offsetY);
       remember();
     }
     position(item);
@@ -226,6 +272,12 @@
   page.addEventListener("pointerup", finishDrag);
   page.addEventListener("pointercancel", finishDrag);
   page.addEventListener("lostpointercapture", finishDrag);
+
+  function moveSticker(item, x, y) {
+    const placement = editPosition(item);
+    delete placement.top;
+    Object.assign(placement, spot(x, y));
+  }
 
   function moveWithKeyboard(event, item) {
     const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -237,7 +289,7 @@
     const step = event.shiftKey ? 15 : 3;
     const x = rect.left + rect.width / 2 + direction[0] * step;
     const y = rect.top + rect.height / 2 + direction[1] * step;
-    Object.assign(item, spot(x, y));
+    moveSticker(item, x, y);
     position(item);
     event.currentTarget.focus({ preventScroll: true });
     remember();
@@ -347,8 +399,9 @@
     });
     controls.addEventListener("input", () => {
       if (!selected) return;
-      selected.size = sizeInput.valueAsNumber;
-      selected.rotation = rotationInput.valueAsNumber;
+      const placement = editPosition(selected);
+      placement.size = sizeInput.valueAsNumber;
+      placement.rotation = rotationInput.valueAsNumber;
       showDimensions();
       position(selected);
     });

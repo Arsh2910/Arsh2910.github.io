@@ -14,7 +14,7 @@ body { overflow-x: clip; }
 .portfolio-sticker {
   position: absolute;
   display: block;
-  width: min(var(--sticker-size), 40vw);
+  width: min(var(--sticker-size), var(--sticker-fluid-size, var(--sticker-size)), 40vw);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
